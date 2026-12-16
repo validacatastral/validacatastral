@@ -139,6 +139,12 @@ h1{letter-spacing:1px}
 .tec-table .l{text-align:left}
 .tec-table b{font-weight:700}
 .vlink{color:#82ebd9;text-decoration:underline;text-underline-offset:3px}
+/* avance por técnico y actividad en Drive */
+.tec-table .chip{display:inline-block;font-weight:600}
+.tec-table td .sub{display:block;font-size:12px;color:#a7c4c0}
+.tec-table tr.off th,.tec-table tr.off td{color:#8fa9a5}
+.ctl-note{font-size:13px;color:#a7c4c0;margin:12px 0 0}
+.ctl-vacio{margin:0}
 @media screen and (max-width:900px){
  .tec-table,.tec-table tbody,.tec-table tr,.tec-table th,.tec-table td{display:block}
  .tec-table thead{display:none}
@@ -149,6 +155,10 @@ h1{letter-spacing:1px}
  .tec-table td::before{content:attr(data-label);color:#a7c4c0;text-align:left}
  .tec-table td:last-child{border-bottom:0;justify-content:flex-start}
  .tec-table td:last-child::before{content:none}
+ .tec-table.ctl td:last-child{justify-content:space-between}
+ .tec-table.ctl td:last-child::before{content:attr(data-label)}
+ .tec-table.ctl td>span{text-align:right}
+ .tec-table td .sub{display:block;text-align:right}
 }
 /* ===== Aviso de registro ===== */
 .aviso{font-size:13px;line-height:1.5;color:#a7c4c0}
@@ -200,6 +210,8 @@ html[data-tema="claro"][data-tema] .tec-table th,html[data-tema="claro"][data-te
 html[data-tema="claro"][data-tema] .tec-table thead th{border-bottom-color:#c9b8a8}
 html[data-tema="claro"][data-tema] .tec-table tr{border-color:#e3dfd3}
 html[data-tema="claro"][data-tema] .vlink{color:#9a4a2f}
+html[data-tema="claro"][data-tema] .tec-table td .sub,html[data-tema="claro"][data-tema] .ctl-note{color:#65625a}
+html[data-tema="claro"][data-tema] .tec-table tr.off th,html[data-tema="claro"][data-tema] .tec-table tr.off td{color:#65625a}
 html[data-tema="claro"][data-tema] .aviso{color:#65625a}
 html[data-tema="claro"][data-tema] .rrow.done{background:linear-gradient(90deg,#e9f3ea,transparent)}
 html[data-tema="claro"][data-tema] .green{color:#0f7a45}html[data-tema="claro"][data-tema] .amber{color:#95590a}html[data-tema="claro"][data-tema] .red{color:#b3372f}
@@ -256,6 +268,8 @@ html[data-tema][data-tema] .tec-table th,html[data-tema][data-tema] .tec-table t
 html[data-tema][data-tema] .tec-table thead th{border-bottom-color:#c9b8a8}
 html[data-tema][data-tema] .tec-table tr{border-color:#e3dfd3}
 html[data-tema][data-tema] .vlink{color:#9a4a2f}
+html[data-tema][data-tema] .tec-table td .sub,html[data-tema][data-tema] .ctl-note{color:#65625a}
+html[data-tema][data-tema] .tec-table tr.off th,html[data-tema][data-tema] .tec-table tr.off td{color:#65625a}
 html[data-tema][data-tema] .aviso{color:#65625a}
 html[data-tema][data-tema] .rrow.done{background:linear-gradient(90deg,#e9f3ea,transparent)}
 html[data-tema][data-tema] .green{color:#0f7a45}html[data-tema][data-tema] .amber{color:#95590a}html[data-tema][data-tema] .red{color:#b3372f}
@@ -335,7 +349,7 @@ html[data-tema][data-tema] .srow .cw{flex:0 0 auto;display:block}
   </div>
 </div>
 
-<div id="scrApp" hidden><header><div style="color:#6ef4db;font-size:24px">◇</div><div class="brand"><h1>VALIDA CATASTRAL / LOS OLIVOS</h1><small>CONTROL DE REVISIÓN · CENTRO DE ANÁLISIS</small></div><a class="tag" href="sicun.html" style="text-decoration:none">← Avance general</a><span class="tag" id="actualizado" aria-live="polite">Esperando datos…</span><button class="tag" id="temaBtn" type="button">☀ Claro</button><button class="tag" id="refresh" type="button">Actualizar</button><button class="tag mobile-reset" id="resetMobile" type="button">Ver todos</button><button class="tag" id="salirBtn" type="button">Salir</button></header><div class="body"><aside class="side"><button class="nav active" id="home">⌂ &nbsp; Resumen</button><button class="nav" id="groups">◇ &nbsp; Grupos de polígonos</button><button class="nav" id="showRhythm">◷ &nbsp; Ritmo</button><button class="nav" id="showTec">▤ &nbsp; Técnicos</button><div class="sec">AVANCE REGISTRADO</div><div class="big" id="globalPct">—</div><div class="progress"><i id="globalBar"></i></div><div class="row"><span>Revisadas</span><b id="globalR">—</b></div><div class="row"><span>Pendientes</span><b id="globalP">—</b></div><div class="sec">ALCANCE</div><div id="scope">5 polígonos</div><p class="warning">Datos de avance en tiempo real. El historial se actualiza al ingresar o con Actualizar.</p><button class="reset" id="reset">Ver todos</button></aside><main class="stage"><svg id="fibers" viewBox="0 0 900 530" preserveAspectRatio="none" aria-hidden="true"></svg><div class="center">◇</div><div id="nodes"></div></main><aside class="right"><section class="box"><h3>RESUMEN DE GRUPOS</h3><div id="summary"></div></section><section class="box"><h3>DETALLE DEL POLÍGONO</h3><div id="detail" class="warning">Selecciona un grupo para ver su detalle.</div></section></aside><section class="box tecnicos" id="tecnicos"><h3>CUMPLIMIENTO POR TÉCNICO</h3><p class="warning">Lo que cada técnico anotó frente a lo que figura en SICUN.</p><div id="tecBody" aria-live="polite"></div></section><div class="bottom"><section class="box chart"><h3>DISTRIBUCIÓN POR GRUPO</h3><div class="donut" id="donut"></div></section><section class="box chart"><h3>REVISADAS Y PENDIENTES</h3><div id="totals" class="row"></div><div class="progress"><i id="bottomBar"></i></div><span class="muted">Datos del resumen</span></section><section class="box chart"><h3>AVANCE POR GRUPO</h3><div class="mini" id="bars"></div></section><section class="box chart"><h3>COMPOSICIÓN DE OBSERVACIONES</h3><div id="composition"></div></section><section class="box chart"><h3>ESTADO DEL HISTORIAL</h3><div id="historyStatus" class="warning">Recolectando historial</div></section><section class="box rhythm" id="rhythm"><h3>RITMO DE REVISIÓN</h3><div class="rhythm-grid" id="rhythmGrid"></div></section></div></div><div class="note">AVANCE SICUN · Solo lectura · Fechas del historial en hora de Lima.</div><div class="aviso aviso-pie">Tu ingreso y las secciones que abres quedan registrados.</div></div><script>(function(){var h=document.documentElement,b=document.getElementById('temaBtn');function ap(t){h.setAttribute('data-tema',t);b.textContent=t==='claro'?'☾ Oscuro':'☀ Claro';}ap(h.getAttribute('data-tema')==='claro'?'claro':'oscuro');b.onclick=function(){var t=h.getAttribute('data-tema')==='claro'?'oscuro':'claro';ap(t);try{localStorage.setItem('vc-olivos-tema',t)}catch(e){}};})();</script><script type="module">import{initializeApp}from'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+<div id="scrApp" hidden><header><div style="color:#6ef4db;font-size:24px">◇</div><div class="brand"><h1>VALIDA CATASTRAL / LOS OLIVOS</h1><small>CONTROL DE REVISIÓN · CENTRO DE ANÁLISIS</small></div><a class="tag" href="sicun.html" style="text-decoration:none">← Avance general</a><span class="tag" id="actualizado" aria-live="polite">Esperando datos…</span><button class="tag" id="temaBtn" type="button">☀ Claro</button><button class="tag" id="refresh" type="button">Actualizar</button><button class="tag mobile-reset" id="resetMobile" type="button">Ver todos</button><button class="tag" id="salirBtn" type="button">Salir</button></header><div class="body"><aside class="side"><button class="nav active" id="home">⌂ &nbsp; Resumen</button><button class="nav" id="groups">◇ &nbsp; Grupos de polígonos</button><button class="nav" id="showRhythm">◷ &nbsp; Ritmo</button><button class="nav" id="showTec">▤ &nbsp; Técnicos</button><div class="sec">AVANCE REGISTRADO</div><div class="big" id="globalPct">—</div><div class="progress"><i id="globalBar"></i></div><div class="row"><span>Revisadas</span><b id="globalR">—</b></div><div class="row"><span>Pendientes</span><b id="globalP">—</b></div><div class="sec">ALCANCE</div><div id="scope">5 polígonos</div><p class="warning">Datos de avance en tiempo real. El historial se actualiza al ingresar o con Actualizar.</p><button class="reset" id="reset">Ver todos</button></aside><main class="stage"><svg id="fibers" viewBox="0 0 900 530" preserveAspectRatio="none" aria-hidden="true"></svg><div class="center">◇</div><div id="nodes"></div></main><aside class="right"><section class="box"><h3>RESUMEN DE GRUPOS</h3><div id="summary"></div></section><section class="box"><h3>DETALLE DEL POLÍGONO</h3><div id="detail" class="warning">Selecciona un grupo para ver su detalle.</div></section></aside><section class="box tecnicos" id="tecnicos"><h3>AVANCE POR TÉCNICO</h3><p class="warning">Hojas del Excel de cada técnico: revisadas frente al total de sus filas.</p><div id="avTecBody" aria-live="polite"></div></section><section class="box tecnicos" id="actDrive"><h3>ACTIVIDAD EN DRIVE</h3><p class="warning">Quién editó el Excel de cada polígono y cuándo.</p><div id="actBody" aria-live="polite"></div></section><section class="box tecnicos" id="tecCump"><h3>CUMPLIMIENTO POR TÉCNICO</h3><p class="warning">Lo que cada técnico anotó frente a lo que figura en SICUN.</p><div id="tecBody" aria-live="polite"></div></section><div class="bottom"><section class="box chart"><h3>DISTRIBUCIÓN POR GRUPO</h3><div class="donut" id="donut"></div></section><section class="box chart"><h3>REVISADAS Y PENDIENTES</h3><div id="totals" class="row"></div><div class="progress"><i id="bottomBar"></i></div><span class="muted">Datos del resumen</span></section><section class="box chart"><h3>AVANCE POR GRUPO</h3><div class="mini" id="bars"></div></section><section class="box chart"><h3>COMPOSICIÓN DE OBSERVACIONES</h3><div id="composition"></div></section><section class="box chart"><h3>ESTADO DEL HISTORIAL</h3><div id="historyStatus" class="warning">Recolectando historial</div></section><section class="box rhythm" id="rhythm"><h3>RITMO DE REVISIÓN</h3><div class="rhythm-grid" id="rhythmGrid"></div></section></div></div><div class="note">AVANCE SICUN · Solo lectura · Fechas del historial en hora de Lima.</div><div class="aviso aviso-pie">Tu ingreso y las secciones que abres quedan registrados.</div></div><script>(function(){var h=document.documentElement,b=document.getElementById('temaBtn');function ap(t){h.setAttribute('data-tema',t);b.textContent=t==='claro'?'☾ Oscuro':'☀ Claro';}ap(h.getAttribute('data-tema')==='claro'?'claro':'oscuro');b.onclick=function(){var t=h.getAttribute('data-tema')==='claro'?'oscuro':'claro';ap(t);try{localStorage.setItem('vc-olivos-tema',t)}catch(e){}};})();</script><script type="module">import{initializeApp}from'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
 import{getFirestore,doc,collection,query,where,documentId,getDocs,onSnapshot,getDoc,addDoc,serverTimestamp}from'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 import{getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged}from'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
 import{initializeAppCheck,ReCaptchaV3Provider}from'https://www.gstatic.com/firebasejs/10.12.0/firebase-app-check.js';
@@ -393,7 +407,42 @@ function render(){
   if(!m)return `<div class="rrow">${name}<span class="rmsg">Aún sin datos de ritmo</span></div>`;
   const td=limaDay(),lp=[...m.deltas].reverse().find(x=>x.delta>0),gap=lp?daysBetween(lp.day,td):null,last=gap===null?'—':gap===0?'Hoy':gap===1?'Ayer':'Hace '+gap+' días';
   return `<div class="rrow">${name}<div class="rc"><span>Hoy</span><b>${m.today===null?'—':'+'+fmt(m.today)}</b></div><div class="rc"><span>Promedio / día</span><b>${m.avg===null?'—':m.avg.toLocaleString('es-PE',{maximumFractionDigits:1})}</b></div><div class="rc"><span>Último avance</span><b>${last}</b></div></div>`;}).join('');
+ try{renderControl(selected===null?teams.map(t=>t[0]):[teams[selected][0]]);}catch(e){console.warn('control',e);$('avTecBody').innerHTML=$('actBody').innerHTML='<p class="warning ctl-vacio">Aún sin datos</p>';}
  renderTec();
+}
+/* ===== Avance por técnico y actividad en Drive (Los Olivos): datos de sicunAvance/resumen y de las fotos diarias ===== */
+const tecShow=s=>/^SIN ASIGNAR$/i.test(s)?'Sin asignar':s.toLocaleLowerCase('es').replace(/(^|[\s-])\S/g,m=>m.toLocaleUpperCase('es'));
+const limaYmd=ms=>{const o=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Lima',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(ms)).map(p=>[p.type,p.value]));return `${o.year}-${o.month}-${o.day}`;};
+const limaHora=ms=>new Intl.DateTimeFormat('es-PE',{timeZone:'America/Lima',hour:'numeric',minute:'2-digit',hour12:true}).format(new Date(ms)).replace(/[\u202f\u00a0]/g,' ');
+const limaFull=ms=>new Intl.DateTimeFormat('es-PE',{timeZone:'America/Lima',day:'2-digit',month:'2-digit',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}).format(new Date(ms)).replace(/[\u202f\u00a0]/g,' ');
+// Foto diaria más reciente anterior a hoy que trae técnicos de ese polígono. Sin ella: null (y "Hoy" muestra —).
+function tecPrev(id,today){
+ const fotos=history.filter(h=>h.day<today).sort((a,b)=>b.day.localeCompare(a.day));
+ for(const h of fotos){const p=Array.isArray(h.pols)?h.pols.find(x=>x&&String(x.poligono)===id):null;if(p&&Array.isArray(p.tecnicos)){const m=new Map();p.tecnicos.forEach(t=>{if(t&&typeof t.nombre==='string')m.set(t.nombre,n(t.rev));});return m;}}
+ return null;
+}
+function ctlEstado(dias,activo,done){
+ if(!activo)return['unknown','Ya no está'];
+ const txt=dias===0?'Hoy':dias===1?'Ayer':'Hace '+dias+' días';
+ return[dias<=1?'green':dias<=3?'amber':(done?'unknown':'red'),txt];
+}
+function renderControl(ids){
+ const today=limaDay(),av=[],ac=[];
+ for(const id of ids){
+  const p=byId(id);if(!p)continue;const t=p.total||{},done=n(t.filas)>0&&n(t.rev)>=n(t.filas);
+  if(Array.isArray(p.tecnicos)){const prev=tecPrev(id,today);
+   p.tecnicos.filter(x=>x&&typeof x==='object'&&typeof x.nombre==='string').forEach(x=>{const rev=n(x.rev),filas=n(x.filas),b=prev&&prev.has(x.nombre)?prev.get(x.nombre):null;
+    av.push({id,name:x.nombre,sin:/^SIN ASIGNAR$/i.test(x.nombre)?1:0,hojas:n(x.hojas),filas,rev,por:Math.max(0,filas-rev),hoy:b===null||rev<b?null:rev-b});});}
+  if(Array.isArray(p.actividad))
+   p.actividad.filter(x=>x&&typeof x==='object'&&typeof x.nombre==='string'&&isFinite(Date.parse(x.ultima))).forEach(x=>{const ms=Date.parse(x.ultima);ac.push({id,name:x.nombre,ms,dias:Math.max(0,daysBetween(limaYmd(ms),today)),d7:Math.min(7,n(x.dias7)),activo:x.activo!==false,done});});
+ }
+ av.sort((a,b)=>a.id.localeCompare(b.id)||a.sin-b.sin||a.name.localeCompare(b.name,'es'));
+ ac.sort((a,b)=>(a.activo?0:1)-(b.activo?0:1)||a.id.localeCompare(b.id)||b.ms-a.ms||a.name.localeCompare(b.name,'es'));
+ const vacio='<p class="warning ctl-vacio">Aún sin datos</p>';
+ $('avTecBody').innerHTML=!av.length?vacio:`<table class="tec-table ctl"><thead><tr><th class="l">Técnico</th><th class="l">Polígono</th><th>Hojas</th><th>Revisadas / total</th><th>%</th><th>Hoy</th><th>Pendientes</th></tr></thead><tbody>${av.map(x=>{const pc=pcv(x.rev,x.filas);return `<tr><th scope="row" class="l" data-label="Técnico">${escapeHtml(tecShow(x.name))}</th><td class="l" data-label="Polígono">${escapeHtml(x.id.slice(-3))}</td><td data-label="Hojas">${fmt(x.hojas)}</td><td data-label="Revisadas / total">${fmt(x.rev)} / ${fmt(x.filas)}</td><td data-label="%">${pc===null?'—':escapeHtml(pc)+' %'}</td><td data-label="Hoy">${x.hoy===null?'—':'+'+fmt(x.hoy)}</td><td data-label="Pendientes"><b>${fmt(x.por)}</b></td></tr>`;}).join('')}</tbody></table>`;
+ $('actBody').innerHTML=!ac.length?vacio:`<table class="tec-table ctl"><thead><tr><th class="l">Persona</th><th class="l">Polígono</th><th class="l">Última edición</th><th>Días activos (de 7)</th></tr></thead><tbody>${ac.map(x=>{const[c,txt]=ctlEstado(x.dias,x.activo,x.done),hora=x.dias===0?' '+escapeHtml(limaHora(x.ms)):'',last=x.dias===0?'Hoy'+hora:x.dias===1?'Ayer':'Hace '+x.dias+' días';
+  const cell=x.activo?`<span class="chip ${c}" title="${escapeHtml(limaFull(x.ms))}">● ${last}</span>`:`<span><span class="chip unknown">Ya no está</span><span class="sub" title="${escapeHtml(limaFull(x.ms))}">Última edición: ${x.dias===0?'Hoy'+hora:x.dias===1?'Ayer':'hace '+x.dias+' días'}</span></span>`;
+  return `<tr${x.activo?'':' class="off"'}><th scope="row" class="l" data-label="Persona">${escapeHtml(x.name)}</th><td class="l" data-label="Polígono">${escapeHtml(x.id.slice(-3))}</td><td class="l" data-label="Última edición">${cell}</td><td data-label="Días activos (de 7)"><span><b>${x.d7}</b> de 7</span></td></tr>`;}).join('')}</tbody></table><p class="ctl-note">Última edición detectada en el Excel. Puede no incluir cada cambio pequeño.</p>`;
 }
 /* ===== Registro de visitas: quién entra y qué secciones abre. No se guarda IP, ubicación, navegador, scroll ni textos escritos. ===== */
 const VIS={pagina:'olivos',ses:'',user:null,hechas:new Set(),gen:0};
