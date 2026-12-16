@@ -51,7 +51,7 @@ h1{font-size:20px}
 /* 100% completo */
 .node.done{border:2px solid #7dffe8;background:linear-gradient(160deg,#0d3b3a,#08201f 70%)!important;box-shadow:0 0 0 1px #7dffe855,0 0 28px #3df5d899,0 0 60px #19d9c066,inset 0 0 26px #2ae8d02e}
 .node.done .progress i{background:#8dffee;box-shadow:0 0 12px #5ff6e0}
-.node.done .state .chip{display:inline-block;background:#134d49;border:1px solid #7dffe8;border-radius:3px;padding:3px 9px;font-size:14px}
+.node.done .state .chip{display:inline-block;background:#134d49;border:1px solid #7dffe8;border-radius:4px;padding:3px 9px;font-size:14px}
 .srow.done .sn,.rrow.done .rn{color:#a6fff1}
 .okline{color:#8dfbe6;font-weight:700;font-size:16px;margin:12px 0 0}
 
@@ -113,20 +113,57 @@ a.tag{display:inline-block}
  .note{padding:8px 14px 24px}
 }
 
+/* ===== Letra y forma sobrias ===== */
+body,button,input,select{font-family:"Segoe UI",Arial,Helvetica,sans-serif}
+.login-wrap{--font-head:"Segoe UI",Arial,Helvetica,sans-serif;--font-mono:"Segoe UI",Arial,Helvetica,sans-serif;--font-body:"Segoe UI",Arial,Helvetica,sans-serif}
+body{font-variant-numeric:tabular-nums}
+h1,.big,.node .pcbig,.srow .v,.login-logo-text{font-weight:700}
+h1{letter-spacing:1px}
+.side,.box,.node,.tag,.nav,.reset,.chip.ok,.stage,.login-card,.login-btn,.login-card input,.progress,.progress i{border-radius:4px}
+.node.done .state .chip{border-radius:4px}
+/* oscuro: menos neón */
+.node{box-shadow:0 1px 6px rgba(0,0,0,.35);border-color:#3f8c84}
+.node:hover,.node.chosen{box-shadow:0 1px 8px rgba(0,0,0,.45);border-color:#6fd8c8}
+.node.done{border-color:#5fd9c4;box-shadow:0 0 0 1px #5fd9c433,0 1px 10px rgba(63,230,208,.18)}
+.node.done .progress i{box-shadow:none}
+.progress i{box-shadow:none}
+.center{box-shadow:0 0 8px rgba(78,255,206,.35)}
+/* cumplimiento por técnico */
+.tecnicos{grid-column:1/-1}
+.tec-meta{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:4px;font-size:13px;color:#a7c4c0}
+.tec-meta b{margin-right:6px}
+.tec-table{width:100%;border-collapse:collapse;font-size:14px}
+.tec-table th,.tec-table td{padding:11px 10px;text-align:right;border-bottom:1px solid #1c3736;font-weight:400;vertical-align:middle}
+.tec-table thead th{font-size:13px;color:#a7c4c0;border-bottom:1px solid #315c58}
+.tec-table tbody th{font-weight:700}
+.tec-table .l{text-align:left}
+.tec-table b{font-weight:700}
+.vlink{color:#82ebd9;text-decoration:underline;text-underline-offset:3px}
+@media screen and (max-width:900px){
+ .tec-table,.tec-table tbody,.tec-table tr,.tec-table th,.tec-table td{display:block}
+ .tec-table thead{display:none}
+ .tec-table tr{border:1px solid #204542;border-radius:4px;padding:10px 12px;margin-bottom:10px}
+ .tec-table tbody th{font-size:16px;padding:0 0 6px;border:0}
+ .tec-table td{display:flex;justify-content:space-between;gap:12px;padding:6px 0;text-align:right}
+ .tec-table td.l{text-align:right}
+ .tec-table td::before{content:attr(data-label);color:#a7c4c0;text-align:left}
+ .tec-table td:last-child{border-bottom:0;justify-content:flex-start}
+ .tec-table td:last-child::before{content:none}
+}
 /* ===== Tema claro opcional ===== */
 :root{--dn-on:#65e3d1;--dn-off:#183b39;--dn-hole:#081719}
 .donut:after{background:var(--dn-hole)}
 a.tag{cursor:pointer}
 html[data-tema="claro"][data-tema]{--dn-on:#cc785c;--dn-off:#ece6da;--dn-hole:#fff}
-html[data-tema="claro"][data-tema] body{background:#faf9f5;color:#2b2a27;font-family:ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+html[data-tema="claro"][data-tema] body{background:#faf9f5;color:#2b2a27;font-family:"Segoe UI",Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}
 html[data-tema="claro"][data-tema] button,html[data-tema="claro"][data-tema] input{font-family:inherit}
 html[data-tema="claro"][data-tema] header{background:#fff;border-bottom:1px solid #e3dfd3}
 html[data-tema="claro"][data-tema] header>div:first-child{color:#cc785c!important}
-html[data-tema="claro"][data-tema] h1,html[data-tema="claro"][data-tema] .big,html[data-tema="claro"][data-tema] .node .pcbig,html[data-tema="claro"][data-tema] .srow .v,html[data-tema="claro"][data-tema] .login-logo-text{font-family:ui-serif,Georgia,Cambria,"Times New Roman",serif;font-weight:500}
+html[data-tema="claro"][data-tema] h1,html[data-tema="claro"][data-tema] .big,html[data-tema="claro"][data-tema] .node .pcbig,html[data-tema="claro"][data-tema] .srow .v,html[data-tema="claro"][data-tema] .login-logo-text{font-family:"Segoe UI",Arial,Helvetica,sans-serif;font-weight:700}
 html[data-tema="claro"][data-tema] h1{letter-spacing:.3px;color:#2b2a27}
-html[data-tema="claro"][data-tema] .tag{background:#fff;border:1px solid #c9b8a8;color:#9a4a2f;border-radius:9px}
-html[data-tema="claro"][data-tema] .side,html[data-tema="claro"][data-tema] .box{background:#fff;border:1px solid #e3dfd3;border-radius:14px;box-shadow:0 1px 2px rgba(43,42,39,.05)}
-html[data-tema="claro"][data-tema] .nav{color:#65625a;border-radius:9px}
+html[data-tema="claro"][data-tema] .tag{background:#fff;border:1px solid #c9b8a8;color:#9a4a2f;border-radius:4px}
+html[data-tema="claro"][data-tema] .side,html[data-tema="claro"][data-tema] .box{background:#fff;border:1px solid #e3dfd3;border-radius:4px;box-shadow:0 1px 2px rgba(43,42,39,.05)}
+html[data-tema="claro"][data-tema] .nav{color:#65625a;border-radius:4px}
 html[data-tema="claro"][data-tema] .nav.active{background:#f3e7df;border:1px solid #e6c9ba;color:#9a4a2f}
 html[data-tema="claro"][data-tema] .sec{color:#3d3b36;letter-spacing:.4px}
 html[data-tema="claro"][data-tema] .box h3{color:#3d3b36;letter-spacing:.3px}
@@ -135,48 +172,54 @@ html[data-tema="claro"][data-tema] header small,html[data-tema="claro"][data-tem
 html[data-tema="claro"][data-tema] .row,html[data-tema="claro"][data-tema] .srow,html[data-tema="claro"][data-tema] .rrow{border-color:#ebe7dc}
 html[data-tema="claro"][data-tema] .row b,html[data-tema="claro"][data-tema] .rc b,html[data-tema="claro"][data-tema] .node .stats b{color:#2b2a27}
 html[data-tema="claro"][data-tema] .big,html[data-tema="claro"][data-tema] .v,html[data-tema="claro"][data-tema] .node .pcbig{color:#a84f32}
-html[data-tema="claro"][data-tema] .progress{background:#ece6da;border-radius:99px;overflow:hidden}
+html[data-tema="claro"][data-tema] .progress{background:#ece6da;border-radius:4px;overflow:hidden}
 html[data-tema="claro"][data-tema] .progress i{background:#cc785c;box-shadow:none}
 html[data-tema="claro"][data-tema] .mini i{background:#cc785c;border-radius:4px 4px 0 0}
-html[data-tema="claro"][data-tema] .reset{background:#fff;border:1px solid #c9b8a8;color:#9a4a2f;border-radius:9px}
-html[data-tema="claro"][data-tema] .stage{background:#faf9f5;border:1px solid #e3dfd3;border-radius:14px}
-html[data-tema="claro"][data-tema] .stage::before{filter:invert(1) grayscale(1) sepia(.55) hue-rotate(-18deg) brightness(1.08) opacity(.3)}
+html[data-tema="claro"][data-tema] .reset{background:#fff;border:1px solid #c9b8a8;color:#9a4a2f;border-radius:4px}
+html[data-tema="claro"][data-tema] .stage{background:#faf9f5;border:1px solid #e3dfd3;border-radius:4px}
+html[data-tema="claro"][data-tema] .stage::before{display:none}
 html[data-tema="claro"][data-tema] .stage::after{display:none}
+html[data-tema="claro"][data-tema] #fibers{display:none}
 html[data-tema="claro"][data-tema] .center{background:#fff;border:1px solid #cc785c;color:#cc785c;box-shadow:none}
-html[data-tema="claro"][data-tema] .node{background:#fff!important;border:1px solid #ddd7c9;border-radius:14px;color:#2b2a27;box-shadow:0 1px 2px rgba(43,42,39,.06),0 6px 16px rgba(43,42,39,.07)}
+html[data-tema="claro"][data-tema] .node{background:#fff!important;border:1px solid #ddd7c9;border-radius:4px;color:#2b2a27;box-shadow:0 1px 2px rgba(43,42,39,.06),0 6px 16px rgba(43,42,39,.07)}
 html[data-tema="claro"][data-tema] .node:hover,html[data-tema="claro"][data-tema] .node.chosen{border-color:#cc785c;box-shadow:0 1px 2px rgba(43,42,39,.06),0 6px 16px rgba(43,42,39,.09)}
 html[data-tema="claro"][data-tema] .node.done{background:linear-gradient(160deg,#e9f3ea,#fff 70%)!important;border:2px solid #6fa583;box-shadow:0 1px 2px rgba(47,111,75,.1),0 6px 16px rgba(47,111,75,.1)}
 html[data-tema="claro"][data-tema] .node.done:hover,html[data-tema="claro"][data-tema] .node.done.chosen{border-color:#6fa583}
 html[data-tema="claro"][data-tema] .node.done .pcbig,html[data-tema="claro"][data-tema] .srow.done .v,html[data-tema="claro"][data-tema] .srow.done .sn,html[data-tema="claro"][data-tema] .rrow.done .rn{color:#2f6f4b}
 html[data-tema="claro"][data-tema] .node.done .progress i{background:#4d9468}
-html[data-tema="claro"][data-tema] .chip.ok,html[data-tema="claro"][data-tema] .node.done .state .chip,html[data-tema="claro"][data-tema] .okline,html[data-tema="claro"][data-tema] .rmsg.ok{display:inline-block;background:#2f6f4b;color:#fff;border:0;border-radius:99px;padding:3px 11px;font-size:13px;font-weight:600;margin-top:0}
+html[data-tema="claro"][data-tema] .chip.ok,html[data-tema="claro"][data-tema] .node.done .state .chip,html[data-tema="claro"][data-tema] .okline,html[data-tema="claro"][data-tema] .rmsg.ok{display:inline-block;background:#2f6f4b;color:#fff;border:0;border-radius:4px;padding:3px 11px;font-size:13px;font-weight:600;margin-top:0}
 html[data-tema="claro"][data-tema] .srow .cw{display:block;flex-basis:100%}
 html[data-tema="claro"][data-tema] .srow .cw{display:block;flex-basis:100%}
 html[data-tema="claro"][data-tema] .rmsg.ok{justify-self:start}
+html[data-tema="claro"][data-tema] .tec-meta,html[data-tema="claro"][data-tema] .tec-table thead th,html[data-tema="claro"][data-tema] .tec-table td::before{color:#65625a}
+html[data-tema="claro"][data-tema] .tec-table th,html[data-tema="claro"][data-tema] .tec-table td{border-color:#ebe7dc}
+html[data-tema="claro"][data-tema] .tec-table thead th{border-bottom-color:#c9b8a8}
+html[data-tema="claro"][data-tema] .tec-table tr{border-color:#e3dfd3}
+html[data-tema="claro"][data-tema] .vlink{color:#9a4a2f}
 html[data-tema="claro"][data-tema] .rrow.done{background:linear-gradient(90deg,#e9f3ea,transparent)}
 html[data-tema="claro"][data-tema] .green{color:#0f7a45}html[data-tema="claro"][data-tema] .amber{color:#95590a}html[data-tema="claro"][data-tema] .red{color:#b3372f}
 html[data-tema="claro"][data-tema] .node.chosen,html[data-tema="claro"][data-tema] .node:focus-visible,html[data-tema="claro"][data-tema] .tag:focus-visible,html[data-tema="claro"][data-tema] .nav:focus-visible,html[data-tema="claro"][data-tema] .reset:focus-visible{outline-color:#2b2a27}
-html[data-tema="claro"][data-tema] .login-wrap{--bg-panel:#fff;--bg-card:#fff;--bg-hover:#f3e7df;--border:#e3dfd3;--text-prime:#2b2a27;--text-mute:#65625a;--accent-red:#b3372f;--accent-amber:#95590a;--accent-cyan:#cc785c;--font-head:ui-sans-serif,system-ui,sans-serif;--font-mono:ui-sans-serif,system-ui,sans-serif;--font-body:ui-sans-serif,system-ui,sans-serif}
-html[data-tema="claro"][data-tema] .login-card{background:#fff;border:1px solid #e3dfd3;border-radius:14px;box-shadow:0 6px 16px rgba(43,42,39,.07)}
-html[data-tema="claro"][data-tema] .login-card input{background:#fff;color:#2b2a27;border:1px solid #c9b8a8;border-radius:9px}
+html[data-tema="claro"][data-tema] .login-wrap{--bg-panel:#fff;--bg-card:#fff;--bg-hover:#f3e7df;--border:#e3dfd3;--text-prime:#2b2a27;--text-mute:#65625a;--accent-red:#b3372f;--accent-amber:#95590a;--accent-cyan:#cc785c;--font-head:"Segoe UI",Arial,Helvetica,sans-serif;--font-mono:"Segoe UI",Arial,Helvetica,sans-serif;--font-body:"Segoe UI",Arial,Helvetica,sans-serif}
+html[data-tema="claro"][data-tema] .login-card{background:#fff;border:1px solid #e3dfd3;border-radius:4px;box-shadow:0 6px 16px rgba(43,42,39,.07)}
+html[data-tema="claro"][data-tema] .login-card input{background:#fff;color:#2b2a27;border:1px solid #c9b8a8;border-radius:4px}
 html[data-tema="claro"][data-tema] .login-logo-text{color:#a84f32}
 html[data-tema="claro"][data-tema] .login-sub{color:#65625a}
 html[data-tema="claro"][data-tema] .form-group label{letter-spacing:.04em}
-html[data-tema="claro"][data-tema] .login-btn{background:#fff;color:#9a4a2f;border-color:#c9b8a8;border-radius:9px}
+html[data-tema="claro"][data-tema] .login-btn{background:#fff;color:#9a4a2f;border-color:#c9b8a8;border-radius:4px}
 html[data-tema="claro"][data-tema] .login-btn:hover{background:#f3e7df}
 @media print{
 @page{size:A4 landscape;margin:6mm}
 html,html *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 html[data-tema][data-tema]{--dn-on:#cc785c;--dn-off:#ece6da;--dn-hole:#fff}
-html[data-tema][data-tema] body{background:#faf9f5;color:#2b2a27;font-family:ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+html[data-tema][data-tema] body{background:#faf9f5;color:#2b2a27;font-family:"Segoe UI",Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}
 html[data-tema][data-tema] button,html[data-tema][data-tema] input{font-family:inherit}
 html[data-tema][data-tema] header{background:#fff;border-bottom:1px solid #e3dfd3}
 html[data-tema][data-tema] header>div:first-child{color:#cc785c!important}
-html[data-tema][data-tema] h1,html[data-tema][data-tema] .big,html[data-tema][data-tema] .node .pcbig,html[data-tema][data-tema] .srow .v,html[data-tema][data-tema] .login-logo-text{font-family:ui-serif,Georgia,Cambria,"Times New Roman",serif;font-weight:500}
+html[data-tema][data-tema] h1,html[data-tema][data-tema] .big,html[data-tema][data-tema] .node .pcbig,html[data-tema][data-tema] .srow .v,html[data-tema][data-tema] .login-logo-text{font-family:"Segoe UI",Arial,Helvetica,sans-serif;font-weight:700}
 html[data-tema][data-tema] h1{letter-spacing:.3px;color:#2b2a27}
-html[data-tema][data-tema] .tag{background:#fff;border:1px solid #c9b8a8;color:#9a4a2f;border-radius:9px}
-html[data-tema][data-tema] .side,html[data-tema][data-tema] .box{background:#fff;border:1px solid #e3dfd3;border-radius:14px;box-shadow:0 1px 2px rgba(43,42,39,.05)}
-html[data-tema][data-tema] .nav{color:#65625a;border-radius:9px}
+html[data-tema][data-tema] .tag{background:#fff;border:1px solid #c9b8a8;color:#9a4a2f;border-radius:4px}
+html[data-tema][data-tema] .side,html[data-tema][data-tema] .box{background:#fff;border:1px solid #e3dfd3;border-radius:4px;box-shadow:0 1px 2px rgba(43,42,39,.05)}
+html[data-tema][data-tema] .nav{color:#65625a;border-radius:4px}
 html[data-tema][data-tema] .nav.active{background:#f3e7df;border:1px solid #e6c9ba;color:#9a4a2f}
 html[data-tema][data-tema] .sec{color:#3d3b36;letter-spacing:.4px}
 html[data-tema][data-tema] .box h3{color:#3d3b36;letter-spacing:.3px}
@@ -185,34 +228,39 @@ html[data-tema][data-tema] header small,html[data-tema][data-tema] .muted,html[d
 html[data-tema][data-tema] .row,html[data-tema][data-tema] .srow,html[data-tema][data-tema] .rrow{border-color:#ebe7dc}
 html[data-tema][data-tema] .row b,html[data-tema][data-tema] .rc b,html[data-tema][data-tema] .node .stats b{color:#2b2a27}
 html[data-tema][data-tema] .big,html[data-tema][data-tema] .v,html[data-tema][data-tema] .node .pcbig{color:#a84f32}
-html[data-tema][data-tema] .progress{background:#ece6da;border-radius:99px;overflow:hidden}
+html[data-tema][data-tema] .progress{background:#ece6da;border-radius:4px;overflow:hidden}
 html[data-tema][data-tema] .progress i{background:#cc785c;box-shadow:none}
 html[data-tema][data-tema] .mini i{background:#cc785c;border-radius:4px 4px 0 0}
-html[data-tema][data-tema] .reset{background:#fff;border:1px solid #c9b8a8;color:#9a4a2f;border-radius:9px}
-html[data-tema][data-tema] .stage{background:#faf9f5;border:1px solid #e3dfd3;border-radius:14px}
-html[data-tema][data-tema] .stage::before{filter:invert(1) grayscale(1) sepia(.55) hue-rotate(-18deg) brightness(1.08) opacity(.3)}
+html[data-tema][data-tema] .reset{background:#fff;border:1px solid #c9b8a8;color:#9a4a2f;border-radius:4px}
+html[data-tema][data-tema] .stage{background:#faf9f5;border:1px solid #e3dfd3;border-radius:4px}
+html[data-tema][data-tema] .stage::before{display:none}
 html[data-tema][data-tema] .stage::after{display:none}
 html[data-tema][data-tema] .center{background:#fff;border:1px solid #cc785c;color:#cc785c;box-shadow:none}
-html[data-tema][data-tema] .node{background:#fff!important;border:1px solid #ddd7c9;border-radius:14px;color:#2b2a27;box-shadow:0 1px 2px rgba(43,42,39,.06),0 6px 16px rgba(43,42,39,.07)}
+html[data-tema][data-tema] .node{background:#fff!important;border:1px solid #ddd7c9;border-radius:4px;color:#2b2a27;box-shadow:0 1px 2px rgba(43,42,39,.06),0 6px 16px rgba(43,42,39,.07)}
 html[data-tema][data-tema] .node:hover,html[data-tema][data-tema] .node.chosen{border-color:#cc785c;box-shadow:0 1px 2px rgba(43,42,39,.06),0 6px 16px rgba(43,42,39,.09)}
 html[data-tema][data-tema] .node.done{background:linear-gradient(160deg,#e9f3ea,#fff 70%)!important;border:2px solid #6fa583;box-shadow:0 1px 2px rgba(47,111,75,.1),0 6px 16px rgba(47,111,75,.1)}
 html[data-tema][data-tema] .node.done:hover,html[data-tema][data-tema] .node.done.chosen{border-color:#6fa583}
 html[data-tema][data-tema] .node.done .pcbig,html[data-tema][data-tema] .srow.done .v,html[data-tema][data-tema] .srow.done .sn,html[data-tema][data-tema] .rrow.done .rn{color:#2f6f4b}
 html[data-tema][data-tema] .node.done .progress i{background:#4d9468}
-html[data-tema][data-tema] .chip.ok,html[data-tema][data-tema] .node.done .state .chip,html[data-tema][data-tema] .okline,html[data-tema][data-tema] .rmsg.ok{display:inline-block;background:#2f6f4b;color:#fff;border:0;border-radius:99px;padding:3px 11px;font-size:13px;font-weight:600;margin-top:0}
+html[data-tema][data-tema] .chip.ok,html[data-tema][data-tema] .node.done .state .chip,html[data-tema][data-tema] .okline,html[data-tema][data-tema] .rmsg.ok{display:inline-block;background:#2f6f4b;color:#fff;border:0;border-radius:4px;padding:3px 11px;font-size:13px;font-weight:600;margin-top:0}
 html[data-tema][data-tema] .srow .cw{display:block;flex-basis:100%}
 html[data-tema][data-tema] .srow .cw{display:block;flex-basis:100%}
 html[data-tema][data-tema] .rmsg.ok{justify-self:start}
+html[data-tema][data-tema] .tec-meta,html[data-tema][data-tema] .tec-table thead th,html[data-tema][data-tema] .tec-table td::before{color:#65625a}
+html[data-tema][data-tema] .tec-table th,html[data-tema][data-tema] .tec-table td{border-color:#ebe7dc}
+html[data-tema][data-tema] .tec-table thead th{border-bottom-color:#c9b8a8}
+html[data-tema][data-tema] .tec-table tr{border-color:#e3dfd3}
+html[data-tema][data-tema] .vlink{color:#9a4a2f}
 html[data-tema][data-tema] .rrow.done{background:linear-gradient(90deg,#e9f3ea,transparent)}
 html[data-tema][data-tema] .green{color:#0f7a45}html[data-tema][data-tema] .amber{color:#95590a}html[data-tema][data-tema] .red{color:#b3372f}
 html[data-tema][data-tema] .node.chosen,html[data-tema][data-tema] .node:focus-visible,html[data-tema][data-tema] .tag:focus-visible,html[data-tema][data-tema] .nav:focus-visible,html[data-tema][data-tema] .reset:focus-visible{outline-color:#2b2a27}
-html[data-tema][data-tema] .login-wrap{--bg-panel:#fff;--bg-card:#fff;--bg-hover:#f3e7df;--border:#e3dfd3;--text-prime:#2b2a27;--text-mute:#65625a;--accent-red:#b3372f;--accent-amber:#95590a;--accent-cyan:#cc785c;--font-head:ui-sans-serif,system-ui,sans-serif;--font-mono:ui-sans-serif,system-ui,sans-serif;--font-body:ui-sans-serif,system-ui,sans-serif}
-html[data-tema][data-tema] .login-card{background:#fff;border:1px solid #e3dfd3;border-radius:14px;box-shadow:0 6px 16px rgba(43,42,39,.07)}
-html[data-tema][data-tema] .login-card input{background:#fff;color:#2b2a27;border:1px solid #c9b8a8;border-radius:9px}
+html[data-tema][data-tema] .login-wrap{--bg-panel:#fff;--bg-card:#fff;--bg-hover:#f3e7df;--border:#e3dfd3;--text-prime:#2b2a27;--text-mute:#65625a;--accent-red:#b3372f;--accent-amber:#95590a;--accent-cyan:#cc785c;--font-head:"Segoe UI",Arial,Helvetica,sans-serif;--font-mono:"Segoe UI",Arial,Helvetica,sans-serif;--font-body:"Segoe UI",Arial,Helvetica,sans-serif}
+html[data-tema][data-tema] .login-card{background:#fff;border:1px solid #e3dfd3;border-radius:4px;box-shadow:0 6px 16px rgba(43,42,39,.07)}
+html[data-tema][data-tema] .login-card input{background:#fff;color:#2b2a27;border:1px solid #c9b8a8;border-radius:4px}
 html[data-tema][data-tema] .login-logo-text{color:#a84f32}
 html[data-tema][data-tema] .login-sub{color:#65625a}
 html[data-tema][data-tema] .form-group label{letter-spacing:.04em}
-html[data-tema][data-tema] .login-btn{background:#fff;color:#9a4a2f;border-color:#c9b8a8;border-radius:9px}
+html[data-tema][data-tema] .login-btn{background:#fff;color:#9a4a2f;border-color:#c9b8a8;border-radius:4px}
 html[data-tema][data-tema] .login-btn:hover{background:#f3e7df}
 
 body{font-size:12px}
@@ -242,7 +290,10 @@ html[data-tema][data-tema] .srow .cw{flex:0 0 auto;display:block}
 .bottom .row{padding:4px 0}
 .donut{width:72px;height:72px}.donut:after{width:48px;height:48px;font-size:11px}
 .bottom .mini{height:60px}
-.rrow{padding:3px 0}.rc b{font-size:16px}.big{font-size:26px}.box h3{margin-bottom:6px}
+.rrow{padding:3px 0}
+.tecnicos{break-inside:auto;padding:10px 14px}
+.tec-table{font-size:11px}.tec-table th,.tec-table td{padding:4px 6px}.tec-table thead{display:table-header-group}.tec-table tr{break-inside:avoid;page-break-inside:avoid}
+.tec-meta{font-size:11px;margin-bottom:6px}.vlink{text-decoration:none}.rc b{font-size:16px}.big{font-size:26px}.box h3{margin-bottom:6px}
 .note{padding:4px 10px}
 .side .row + .sec,#scope{display:none}
 .rhythm{grid-column:1/-1}
@@ -277,7 +328,7 @@ html[data-tema][data-tema] .srow .cw{flex:0 0 auto;display:block}
   </div>
 </div>
 
-<div id="scrApp" hidden><header><div style="color:#6ef4db;font-size:24px">◇</div><div class="brand"><h1>VALIDA CATASTRAL / LOS OLIVOS</h1><small>CONTROL DE REVISIÓN · CENTRO DE ANÁLISIS</small></div><a class="tag" href="sicun.html" style="text-decoration:none">← Avance general</a><span class="tag" id="actualizado" aria-live="polite">Esperando datos…</span><button class="tag" id="temaBtn" type="button">☀ Claro</button><button class="tag" id="refresh" type="button">Actualizar</button><button class="tag mobile-reset" id="resetMobile" type="button">Ver todos</button><button class="tag" id="salirBtn" type="button">Salir</button></header><div class="body"><aside class="side"><button class="nav active" id="home">⌂ &nbsp; Resumen</button><button class="nav" id="groups">◇ &nbsp; Grupos de polígonos</button><button class="nav" id="showRhythm">◷ &nbsp; Ritmo</button><div class="sec">AVANCE REGISTRADO</div><div class="big" id="globalPct">—</div><div class="progress"><i id="globalBar"></i></div><div class="row"><span>Revisadas</span><b id="globalR">—</b></div><div class="row"><span>Pendientes</span><b id="globalP">—</b></div><div class="sec">ALCANCE</div><div id="scope">5 polígonos</div><p class="warning">Datos de avance en tiempo real. El historial se actualiza al ingresar o con Actualizar.</p><button class="reset" id="reset">Ver todos</button></aside><main class="stage"><svg id="fibers" viewBox="0 0 900 530" preserveAspectRatio="none" aria-hidden="true"></svg><div class="center">◇</div><div id="nodes"></div></main><aside class="right"><section class="box"><h3>RESUMEN DE GRUPOS</h3><div id="summary"></div></section><section class="box"><h3>DETALLE DEL POLÍGONO</h3><div id="detail" class="warning">Selecciona un grupo para ver su detalle.</div></section></aside><div class="bottom"><section class="box chart"><h3>DISTRIBUCIÓN POR GRUPO</h3><div class="donut" id="donut"></div></section><section class="box chart"><h3>REVISADAS Y PENDIENTES</h3><div id="totals" class="row"></div><div class="progress"><i id="bottomBar"></i></div><span class="muted">Datos del resumen</span></section><section class="box chart"><h3>AVANCE POR GRUPO</h3><div class="mini" id="bars"></div></section><section class="box chart"><h3>COMPOSICIÓN DE OBSERVACIONES</h3><div id="composition"></div></section><section class="box chart"><h3>ESTADO DEL HISTORIAL</h3><div id="historyStatus" class="warning">Recolectando historial</div></section><section class="box rhythm" id="rhythm"><h3>RITMO DE REVISIÓN</h3><div class="rhythm-grid" id="rhythmGrid"></div></section></div></div><div class="note">AVANCE SICUN · Solo lectura · Fechas del historial en hora de Lima.</div></div><script>(function(){var h=document.documentElement,b=document.getElementById('temaBtn');function ap(t){h.setAttribute('data-tema',t);b.textContent=t==='claro'?'☾ Oscuro':'☀ Claro';}ap(h.getAttribute('data-tema')==='claro'?'claro':'oscuro');b.onclick=function(){var t=h.getAttribute('data-tema')==='claro'?'oscuro':'claro';ap(t);try{localStorage.setItem('vc-olivos-tema',t)}catch(e){}};})();</script><script type="module">import{initializeApp}from'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+<div id="scrApp" hidden><header><div style="color:#6ef4db;font-size:24px">◇</div><div class="brand"><h1>VALIDA CATASTRAL / LOS OLIVOS</h1><small>CONTROL DE REVISIÓN · CENTRO DE ANÁLISIS</small></div><a class="tag" href="sicun.html" style="text-decoration:none">← Avance general</a><span class="tag" id="actualizado" aria-live="polite">Esperando datos…</span><button class="tag" id="temaBtn" type="button">☀ Claro</button><button class="tag" id="refresh" type="button">Actualizar</button><button class="tag mobile-reset" id="resetMobile" type="button">Ver todos</button><button class="tag" id="salirBtn" type="button">Salir</button></header><div class="body"><aside class="side"><button class="nav active" id="home">⌂ &nbsp; Resumen</button><button class="nav" id="groups">◇ &nbsp; Grupos de polígonos</button><button class="nav" id="showRhythm">◷ &nbsp; Ritmo</button><button class="nav" id="showTec">▤ &nbsp; Técnicos</button><div class="sec">AVANCE REGISTRADO</div><div class="big" id="globalPct">—</div><div class="progress"><i id="globalBar"></i></div><div class="row"><span>Revisadas</span><b id="globalR">—</b></div><div class="row"><span>Pendientes</span><b id="globalP">—</b></div><div class="sec">ALCANCE</div><div id="scope">5 polígonos</div><p class="warning">Datos de avance en tiempo real. El historial se actualiza al ingresar o con Actualizar.</p><button class="reset" id="reset">Ver todos</button></aside><main class="stage"><svg id="fibers" viewBox="0 0 900 530" preserveAspectRatio="none" aria-hidden="true"></svg><div class="center">◇</div><div id="nodes"></div></main><aside class="right"><section class="box"><h3>RESUMEN DE GRUPOS</h3><div id="summary"></div></section><section class="box"><h3>DETALLE DEL POLÍGONO</h3><div id="detail" class="warning">Selecciona un grupo para ver su detalle.</div></section></aside><section class="box tecnicos" id="tecnicos"><h3>CUMPLIMIENTO POR TÉCNICO</h3><p class="warning">Lo que cada técnico anotó frente a lo que figura en SICUN.</p><div id="tecBody" aria-live="polite"></div></section><div class="bottom"><section class="box chart"><h3>DISTRIBUCIÓN POR GRUPO</h3><div class="donut" id="donut"></div></section><section class="box chart"><h3>REVISADAS Y PENDIENTES</h3><div id="totals" class="row"></div><div class="progress"><i id="bottomBar"></i></div><span class="muted">Datos del resumen</span></section><section class="box chart"><h3>AVANCE POR GRUPO</h3><div class="mini" id="bars"></div></section><section class="box chart"><h3>COMPOSICIÓN DE OBSERVACIONES</h3><div id="composition"></div></section><section class="box chart"><h3>ESTADO DEL HISTORIAL</h3><div id="historyStatus" class="warning">Recolectando historial</div></section><section class="box rhythm" id="rhythm"><h3>RITMO DE REVISIÓN</h3><div class="rhythm-grid" id="rhythmGrid"></div></section></div></div><div class="note">AVANCE SICUN · Solo lectura · Fechas del historial en hora de Lima.</div></div><script>(function(){var h=document.documentElement,b=document.getElementById('temaBtn');function ap(t){h.setAttribute('data-tema',t);b.textContent=t==='claro'?'☾ Oscuro':'☀ Claro';}ap(h.getAttribute('data-tema')==='claro'?'claro':'oscuro');b.onclick=function(){var t=h.getAttribute('data-tema')==='claro'?'oscuro':'claro';ap(t);try{localStorage.setItem('vc-olivos-tema',t)}catch(e){}};})();</script><script type="module">import{initializeApp}from'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
 import{getFirestore,doc,collection,query,where,documentId,getDocs,onSnapshot}from'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 import{getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged}from'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
 import{initializeAppCheck,ReCaptchaV3Provider}from'https://www.gstatic.com/firebasejs/10.12.0/firebase-app-check.js';
@@ -335,12 +386,60 @@ function render(){
   if(!m)return `<div class="rrow">${name}<span class="rmsg">Aún sin datos de ritmo</span></div>`;
   const td=limaDay(),lp=[...m.deltas].reverse().find(x=>x.delta>0),gap=lp?daysBetween(lp.day,td):null,last=gap===null?'—':gap===0?'Hoy':gap===1?'Ayer':'Hace '+gap+' días';
   return `<div class="rrow">${name}<div class="rc"><span>Hoy</span><b>${m.today===null?'—':'+'+fmt(m.today)}</b></div><div class="rc"><span>Promedio / día</span><b>${m.avg===null?'—':m.avg.toLocaleString('es-PE',{maximumFractionDigits:1})}</b></div><div class="rc"><span>Último avance</span><b>${last}</b></div></div>`;}).join('');
+ renderTec();
+}
+/* ===== Cumplimiento por técnico: API pública de pendientes (solo lectura, misma que vc-pendientes) ===== */
+const TEC_API='https://script.google.com/macros/s/AKfycbwcXmwvdy0D5ROteOFL9z_fbmelZhE11bgG_nS7McpqDXzlTa28KHd6EgnUChisjZjF/exec';
+const tecState={token:0,status:'idle',res:new Map()};
+const tstr=v=>v==null||typeof v==='object'?'':String(v);
+async function tecApi(pol,fresh){
+ const url=new URL(TEC_API);url.searchParams.set('api','pendientes');url.searchParams.set('pol',pol);if(fresh)url.searchParams.set('_',String(Date.now()));
+ const c=new AbortController(),timer=setTimeout(()=>c.abort(),60000);
+ try{const r=await fetch(url,{signal:c.signal,cache:'no-store',credentials:'omit'});if(!r.ok)throw Error('HTTP '+r.status);return await r.json();}finally{clearTimeout(timer);}
+}
+function tecReadView(data,pol){if(data&&data.ok===false)return null;if(!data||!Array.isArray(data.filas)||tstr(data.poligono)!==pol)throw Error('Formato inválido');return data;}
+// SICUN confirma: misma fórmula que confirma() de vc-pendientes (filas − noEncontrado − invalido − revisado); null = sin base
+function tecConfirma(t){const den=n(t.filas)-n(t.noEncontrado)-n(t.invalido)-n(t.revisado);return den>0?Math.round(n(t.verificado)/den*100):null;}
+const tecName=s=>/^SIN ASIGNAR$/i.test(s)?'Sin asignar':s.toLocaleLowerCase('es').replace(/(^|\s)\S/g,m=>m.toLocaleUpperCase('es'));
+function tecRows(pol,v){
+ const pt=v.porTecnico;let list=[];
+ if(Array.isArray(pt))list=pt.filter(x=>x&&typeof x==='object').map(x=>({name:x.tecnico??x.nombre??x.name,t:x}));
+ else if(pt&&typeof pt==='object')list=Object.entries(pt).filter(([,x])=>x&&typeof x==='object').map(([k,x])=>({name:k,t:x}));
+ return list.map(({name,t})=>{name=tstr(name).trim()||'SIN ASIGNAR';t=t.totales&&typeof t.totales==='object'?t.totales:t;const filas=n(t.filas),ver=n(t.verificado),rev=n(t.revisado);return{pol,name,sin:/^SIN ASIGNAR$/i.test(name)?1:0,filas,ver,rev,por:Math.max(0,filas-ver-rev),pc:tecConfirma(t)};});
+}
+function tecReset(){tecState.token++;tecState.status='idle';tecState.res=new Map();}
+async function cargarTecnicos(fresh){
+ const token=++tecState.token,gen=generation,ids=teams.map(t=>t[0]);
+ tecState.status='loading';tecState.res=new Map();renderTec();
+ const alive=()=>token===tecState.token&&gen===generation;let next=0;
+ async function worker(){while(next<ids.length){const pol=ids[next++];let r;try{const v=tecReadView(await tecApi(pol,fresh),pol);r=v?{kind:'ok',view:v}:{kind:'none'};}catch(e){console.warn('tecnicos',pol,e&&e.message);r={kind:'error'};}if(!alive())return;tecState.res.set(pol,r);renderTec();}}
+ await Promise.all([worker(),worker()]);
+ if(!alive())return;tecState.status='done';renderTec();
+}
+function renderTec(){
+ const box=$('tecBody');if(!box)return;
+ if(tecState.status==='idle'){box.innerHTML='';return;}
+ const ids=selected===null?teams.map(t=>t[0]):[teams[selected][0]],meta=[],rows=[];let failed=0,pending=0;
+ for(const pol of ids){const r=tecState.res.get(pol),lb=pol.slice(-3);
+  if(!r){pending++;meta.push(`<li><b>${lb}</b> Cargando…</li>`);continue;}
+  if(r.kind==='error'){failed++;meta.push(`<li class="red"><b>${lb}</b> No se pudo cargar este polígono</li>`);continue;}
+  if(r.kind==='none'){meta.push(`<li><b>${lb}</b> Aún sin cruce publicado</li>`);continue;}
+  const v=r.view,det=tstr(v.parcialDetalle).trim();
+  meta.push(`<li><b>${lb}</b> SICUN ${escapeHtml(tstr(v.antes)||'—')} → ${escapeHtml(tstr(v.despues)||'—')} · Publicado ${escapeHtml(tstr(v.publicado)||'sin fecha')}${v.parcial===true?` <span class="amber">· Cruce parcial${det?' · falta '+escapeHtml(det):''}</span>`:''}</li>`);
+  rows.push(...tecRows(pol,v));
+ }
+ if(tecState.status==='done'&&failed===ids.length){box.innerHTML='<p class="red">No se pudo cargar el cumplimiento por técnico. El resto del informe sigue disponible.</p><button class="reset" id="tecRetry" type="button">Reintentar</button>';$('tecRetry').onclick=()=>cargarTecnicos(true);return;}
+ rows.sort((a,b)=>a.sin-b.sin||b.por-a.por||a.pol.localeCompare(b.pol)||a.name.localeCompare(b.name,'es'));
+ const body=rows.map(x=>{const st=x.por===0?['Al día','green']:x.pc!==null&&x.pc>=90?['Casi listo','amber']:['Con pendientes','red'],p=new URLSearchParams({pol:x.pol});if(!x.sin)p.set('tec',x.name);
+  return `<tr><th scope="row" class="l" data-label="Técnico">${escapeHtml(tecName(x.name))}</th><td class="l" data-label="Polígono">${x.pol.slice(-3)}</td><td data-label="Filas cruzadas">${fmt(x.filas)}</td><td data-label="Confirmadas en SICUN">${fmt(x.ver)}</td><td data-label="Revisadas a mano">${fmt(x.rev)}</td><td data-label="Por atender"><b>${fmt(x.por)}</b></td><td data-label="SICUN confirma"><b>${x.pc===null?'—':x.pc+'%'}</b></td><td class="l" data-label="Estado"><b class="${st[1]}">${st[0]}</b></td><td class="l" data-label=""><a class="vlink" href="${escapeHtml('https://validacatastral.github.io/vc-pendientes/#'+p.toString())}" target="_blank" rel="noopener">Ver filas</a></td></tr>`;}).join('');
+ const table=rows.length?`<table class="tec-table"><thead><tr><th class="l">Técnico</th><th class="l">Polígono</th><th>Filas cruzadas</th><th>Confirmadas en SICUN</th><th>Revisadas a mano</th><th>Por atender</th><th>SICUN confirma</th><th class="l">Estado</th><th></th></tr></thead><tbody>${body}</tbody></table>`:(tecState.status==='done'&&!failed?'<p class="warning">Sin datos por técnico en las publicaciones.</p>':'');
+ box.innerHTML=`<ul class="tec-meta">${meta.join('')}</ul>${table}`;
 }
 async function cargarHistorial(){const current=generation;$('refresh').disabled=true;historyState='loading';render();try{const today=limaDay(),q=query(collection(db,'sicunAvance'),where(documentId(),'>=','dia_'+shift(today,-29)),where(documentId(),'<=','dia_'+today));const snap=await getDocs(q);if(current!==generation)return;history=snap.docs.map(d=>({day:d.id.slice(4),pols:Array.isArray(d.data().poligonos)?d.data().poligonos:[]})).sort((a,b)=>a.day.localeCompare(b.day));historyState='ready';}catch(e){if(current!==generation)return;console.warn('historial',e);history=[];historyState='error';if(e.code==='permission-denied')pantalla('scrDenegado');}finally{if(current===generation){$('refresh').disabled=false;render();}}}
 $('loginForm').addEventListener('submit',async ev=>{ev.preventDefault();const u=$('loginUser').value.trim().toLowerCase(),p=$('loginPass').value,err=$('loginError'),btn=$('loginBtn');err.hidden=true;if(!u||!p){err.textContent='Completa usuario y contraseña.';err.hidden=false;return;}btn.disabled=true;try{await signInWithEmailAndPassword(auth,u.indexOf('@')>=0?u:u+MAIL,p);$('loginPass').value='';}catch(e){const c=e?.code||'';err.textContent=c==='auth/network-request-failed'?'Sin conexión. Revisa tu internet e intenta de nuevo.':c==='auth/too-many-requests'?'Demasiados intentos. Espera unos minutos.':'Usuario o contraseña incorrectos.';err.hidden=false;}btn.disabled=false;});
 function salir(){if(unsub){unsub();unsub=null;}if(unsubEquipos){unsubEquipos();unsubEquipos=null;}signOut(auth).catch(()=>{});}
 $('salirBtn').onclick=$('denegadoSalir').onclick=salir;
-onAuthStateChanged(auth,user=>{generation++;if(unsub){unsub();unsub=null;}if(unsubEquipos){unsubEquipos();unsubEquipos=null;}pols=[];history=[];equipos={};selected=null;if(!user||user.isAnonymous){pantalla('scrLogin');$('loginUser').focus();return;}pantalla('scrApp');render();cargarHistorial();try{unsubEquipos=onSnapshot(doc(db,'sicunAvance','equiposOlivos'),sn=>{equipos=sn.exists()?sn.data().equipos||{}:{};render();},()=>{equipos={};render();});}catch(e){equipos={};}unsub=onSnapshot(doc(db,'sicunAvance','resumen'),sn=>{const data=sn.exists()?sn.data():{};pols=Array.isArray(data.poligonos)?data.poligonos:[];const date=data.at?.toDate?.();$('actualizado').textContent=date?'Actualizado: '+date.toLocaleString('es-PE',{timeZone:'America/Lima'})+(sn.metadata.fromCache?' (sin conexión)':''):'Sin datos aún';render();},e=>{console.warn('sicunAvance',e);if(e?.code==='permission-denied')pantalla('scrDenegado');else $('actualizado').textContent='No se pudo cargar el avance';});});
-$('refresh').onclick=cargarHistorial;$('reset').onclick=$('resetMobile').onclick=$('home').onclick=()=>{selected=null;render();};$('groups').onclick=()=>document.querySelector('.stage').scrollIntoView({behavior:'smooth'});$('showRhythm').onclick=()=>$('rhythm').scrollIntoView({behavior:'smooth'});
+onAuthStateChanged(auth,user=>{generation++;if(unsub){unsub();unsub=null;}if(unsubEquipos){unsubEquipos();unsubEquipos=null;}pols=[];history=[];equipos={};selected=null;tecReset();if(!user||user.isAnonymous){pantalla('scrLogin');$('loginUser').focus();return;}pantalla('scrApp');render();cargarHistorial();cargarTecnicos(false);try{unsubEquipos=onSnapshot(doc(db,'sicunAvance','equiposOlivos'),sn=>{equipos=sn.exists()?sn.data().equipos||{}:{};render();},()=>{equipos={};render();});}catch(e){equipos={};}unsub=onSnapshot(doc(db,'sicunAvance','resumen'),sn=>{const data=sn.exists()?sn.data():{};pols=Array.isArray(data.poligonos)?data.poligonos:[];const date=data.at?.toDate?.();$('actualizado').textContent=date?'Actualizado: '+date.toLocaleString('es-PE',{timeZone:'America/Lima'})+(sn.metadata.fromCache?' (sin conexión)':''):'Sin datos aún';render();},e=>{console.warn('sicunAvance',e);if(e?.code==='permission-denied')pantalla('scrDenegado');else $('actualizado').textContent='No se pudo cargar el avance';});});
+$('refresh').onclick=()=>{cargarHistorial();cargarTecnicos(true);};$('reset').onclick=$('resetMobile').onclick=$('home').onclick=()=>{selected=null;render();};$('groups').onclick=()=>document.querySelector('.stage').scrollIntoView({behavior:'smooth'});$('showRhythm').onclick=()=>$('rhythm').scrollIntoView({behavior:'smooth'});$('showTec').onclick=()=>$('tecnicos').scrollIntoView({behavior:'smooth'});
 let svg=$('fibers');for(let i=0;i<180;i++){let x=i*7-150,off=Math.sin(i*2.5)*75,c=i%13===0?'#e29b5a':'#5de4d0';svg.insertAdjacentHTML('beforeend',`<path d="M ${x} -30 C ${x+off} 100, ${420+(x-450)*.5} 335, ${450+(x-450)*.19} 520" fill="none" stroke="${c}" stroke-opacity="${i%7===0?.38:.14}" stroke-width="${i%8===0?1.1:.5}"/>`);}for(let i=0;i<10;i++)svg.insertAdjacentHTML('beforeend',`<ellipse cx="450" cy="520" rx="${55+i*28}" ry="${7+i*3}" fill="none" stroke="#5ce9d4" opacity="${.35-i*.025}"/>`);
 </script></body></html>
