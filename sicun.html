@@ -19,6 +19,7 @@ body{background:var(--bg-void);color:var(--text-prime);font-family:var(--font-bo
 .topbar-logo-text,.login-logo-text{font-family:var(--font-head);font-size:17px;font-weight:600;letter-spacing:.06em;color:var(--accent-cyan)}
 .topbar-sub,.login-sub{font:500 11.5px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-mute);margin-top:4px}
 .topbar-right{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text-mute);flex-wrap:wrap}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent-green);margin-right:6px}.dot.off{background:var(--zero)}
+.aviso{font-size:13px;line-height:1.5;color:var(--text-mute)}.login-card .aviso{margin-top:14px;text-align:center}.aviso-pie{max-width:1240px;margin:0 auto;padding:0 20px 32px}
 .wrap{max-width:1240px;margin:0 auto;padding:28px 20px 48px}.page-header{margin-bottom:20px}.page-header h1{font:600 30px var(--font-head);letter-spacing:-.02em;margin-bottom:6px}.page-header p{font-size:14px;line-height:1.5;color:var(--text-mute)}
 .stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:20px}.stat{background:var(--bg-panel);border:1px solid var(--border);border-radius:12px;padding:14px 16px;min-width:0}.stat:nth-child(3){border-left:3px solid var(--accent-green)}.stat:nth-child(4){border-left:3px solid var(--accent-red)}.stat:nth-child(5){border-left:3px solid var(--accent-amber)}
 .stat-label{font:500 11.5px var(--font-mono);color:var(--text-mute);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}.stat-value{font:600 23px/1.2 var(--font-mono);font-variant-numeric:tabular-nums}.stat-value small{display:block;font:400 13px var(--font-mono);color:var(--text-mute);margin-top:5px}
@@ -57,6 +58,7 @@ select,input[type="text"],input[type="password"],input[type="search"]{background
     <div class="form-group"><label for="loginUser">Usuario</label><input type="text" id="loginUser" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="usuario"></div>
     <div class="form-group"><label for="loginPass">Contrase&ntilde;a</label><input type="password" id="loginPass" autocomplete="current-password" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;"></div>
     <button class="login-btn" id="loginBtn" type="submit">Ingresar</button>
+    <p class="aviso">Tu ingreso y las secciones que abres quedan registrados.</p>
   </form>
 </div>
 
@@ -111,13 +113,14 @@ select,input[type="text"],input[type="password"],input[type="search"]{background
     </div>
     <div id="lista"><div class="empty-state">Cargando avance&hellip;</div></div>
   </main>
+  <footer class="aviso aviso-pie">Tu ingreso y las secciones que abres quedan registrados.</footer>
 </div>
 
 <script type="module">
 // Rodrigo: pega aquí la URL /exec pública del Apps Script del comparador.
 const API_URL='https://script.google.com/macros/s/AKfycbwcXmwvdy0D5ROteOFL9z_fbmelZhE11bgG_nS7McpqDXzlTa28KHd6EgnUChisjZjF/exec';
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import{getFirestore,doc,onSnapshot}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import{getFirestore,doc,onSnapshot,collection,getDoc,addDoc,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import{getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import{initializeAppCheck,ReCaptchaV3Provider}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-app-check.js";
 
@@ -210,6 +213,22 @@ new MutationObserver(pintarCruce).observe($('lista'),{childList:true});
 pintarCruce();
 cargarCruce();
 
+/* ===== Registro de visitas: quién entra y qué secciones abre. No se guarda IP, ubicación, navegador, scroll ni textos escritos. ===== */
+const VIS={pagina:'avance',ses:'',user:null,hechas:new Set(),gen:0};
+(function(){const a='abcdefghijklmnopqrstuvwxyz0123456789';let s='';try{const r=crypto.getRandomValues(new Uint8Array(12));for(const b of r)s+=a[b%36];}catch(e){for(let i=0;i<12;i++)s+=a[Math.floor(Math.random()*36)];}VIS.ses=s;})();
+function visitasReset(){VIS.gen++;VIS.user=null;VIS.hechas=new Set();}
+// No se registra a los administradores: mismo campo que isAdmin() en las reglas (usuarios/{uid}.role == 'admin').
+async function visitasInit(user){
+ visitasReset();const g=VIS.gen,email=user&&user.email;if(!email)return;
+ try{const sn=await getDoc(doc(db,'usuarios',user.uid));if(g!==VIS.gen)return;if(sn.exists()&&(sn.data()||{}).role==='admin')return;}catch(e){return;}
+ VIS.user={uid:user.uid,email};visita('ingreso');
+}
+// Una vez por carga de página y sección. Si falla, se ignora: sin mensajes ni reintentos.
+function visita(sec){
+ const u=VIS.user;if(!u||VIS.hechas.has(sec)||!/^[a-z0-9_]{2,30}$/.test(sec))return;VIS.hechas.add(sec);
+ try{addDoc(collection(db,'visitas'),{uid:u.uid,usuario:u.email,pagina:VIS.pagina,seccion:sec,ses:VIS.ses,at:serverTimestamp()}).catch(()=>{});}catch(e){}
+}
+
 /* ---------- Sesion ---------- */
 $('loginForm').addEventListener('submit',async ev=>{
   ev.preventDefault();
@@ -231,8 +250,9 @@ $('denegadoSalir').addEventListener('click',salir);
 
 onAuthStateChanged(auth,user=>{
   if(unsub){unsub();unsub=null;}
-  if(!user||user.isAnonymous){pols=[];primera=true;abiertos.clear();pantalla('scrLogin');$('loginUser').focus();return;}
+  if(!user||user.isAnonymous){visitasReset();pols=[];primera=true;abiertos.clear();pantalla('scrLogin');$('loginUser').focus();return;}
   pantalla('scrApp');
+  visitasInit(user);
   unsub=onSnapshot(doc(db,'sicunAvance','resumen'),sn=>{
     if(!sn.exists()){pols=[];estado(null);pintar(true);return;}
     const d=sn.data()||{};
@@ -339,6 +359,10 @@ $('filtro').addEventListener('input',()=>pintar());
   try{const v=sessionStorage.getItem(clave);if(v!==null&&[...sel.options].some(o=>o.value===v))sel.value=v;}catch(e){}
   sel.addEventListener('change',()=>{try{sessionStorage.setItem(clave,sel.value);}catch(e){}pintar();});
 });
+$('lista').addEventListener('click',ev=>{const s=ev.target.closest&&ev.target.closest('summary'),d=s&&s.parentElement;if(d&&d.classList.contains('pol')&&!d.open)visita(('pol_'+String(d.getAttribute('data-pol')||'').toLowerCase().replace(/[^a-z0-9_]/g,'')).slice(0,30));},true);
+$('abrirTodo').addEventListener('click',()=>visita('abrir_todos'));$('cerrarTodo').addEventListener('click',()=>visita('cerrar_todos'));$('refrescarCruce').addEventListener('click',()=>visita('refrescar_cruce'));
+document.querySelector('a[href="olivos.html"]').addEventListener('click',()=>visita('ver_olivos'));
+document.querySelector('a[href^="https://validacatastral.github.io/vc-pendientes"]').addEventListener('click',()=>visita('ver_pendientes'));
 $('abrirTodo').addEventListener('click',()=>{pols.forEach(p=>abiertos.add(String((p&&p.poligono)||'')));pintar();});
 $('cerrarTodo').addEventListener('click',()=>{abiertos.clear();pintar();});
 </script>
