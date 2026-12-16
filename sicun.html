@@ -78,6 +78,7 @@ select,input[type="text"],input[type="password"],input[type="search"]{background
     </div>
     <div class="topbar-right">
       <span id="actualizado" aria-live="polite"><span class="dot off"></span>Esperando datos&hellip;</span>
+      <a class="btn" href="olivos.html" style="text-decoration:none">Los Olivos · ritmo</a>
       <a class="btn" href="https://validacatastral.github.io/vc-pendientes/" target="_blank" rel="noopener" style="text-decoration:none">Ver pendientes ↗</a>
       <button class="btn" type="button" id="refrescarCruce">Refrescar cruce</button>
       <button class="btn" type="button" id="temaBtn">Claro</button>
@@ -332,8 +333,12 @@ $('lista').addEventListener('toggle',ev=>{
   const id=d.getAttribute('data-pol');if(d.open)abiertos.add(id);else abiertos.delete(id);
 },true);
 $('filtro').addEventListener('input',()=>pintar());
-$('distrito').addEventListener('change',()=>pintar());
-$('orden').addEventListener('change',()=>pintar());
+// Conserva distrito y orden en la pestaña al ir a Los Olivos y volver.
+['distrito','orden'].forEach(id=>{
+  const sel=$(id),clave='vc-sicun-'+id;
+  try{const v=sessionStorage.getItem(clave);if(v!==null&&[...sel.options].some(o=>o.value===v))sel.value=v;}catch(e){}
+  sel.addEventListener('change',()=>{try{sessionStorage.setItem(clave,sel.value);}catch(e){}pintar();});
+});
 $('abrirTodo').addEventListener('click',()=>{pols.forEach(p=>abiertos.add(String((p&&p.poligono)||'')));pintar();});
 $('cerrarTodo').addEventListener('click',()=>{abiertos.clear();pintar();});
 </script>
