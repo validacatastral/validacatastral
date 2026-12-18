@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Rentas · Avance · ValidaCatastral</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307090d'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%2323303f' stroke-width='4'/%3E%3Cpath d='M16 7a9 9 0 0 1 9 9' fill='none' stroke='%233fc6ee' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>try{if(localStorage.getItem('vc-sicun-theme')==='claro')document.documentElement.setAttribute('data-tema','claro');}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Inter+Tight:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg-void:#171615;--bg-deep:#1b1a19;--bg-panel:#201f1d;--bg-card:#1b1a19;--bg-hover:#2d2a27;--border:#33302d;--accent-cyan:#d08a63;--accent-blue:#a29d96;--accent-green:#7fae93;--accent-amber:#d2b071;--accent-red:#d08a80;--zero:#55514c;--track:#2d2a27;--text-prime:#eeebe6;--text-mute:#a29d96;--text-dim:#a29d96;--font-mono:'JetBrains Mono',monospace;--font-head:'Inter Tight',sans-serif;--font-body:'Inter',sans-serif}
+html[data-tema="claro"]{color-scheme:light;--bg-void:#f6f5f2;--bg-deep:#f8f7f4;--bg-panel:#fff;--bg-card:#f8f7f4;--bg-hover:#ece9e3;--border:#e3e0da;--accent-cyan:#b0643f;--accent-blue:#6e6a64;--accent-green:#5b8f72;--accent-amber:#b8924a;--accent-red:#b8655a;--zero:#c4c0b9;--track:#ece9e3;--text-prime:#24221f;--text-mute:#6e6a64;--text-dim:#6e6a64}
+*{box-sizing:border-box;margin:0;padding:0} [hidden]{display:none!important}
+body{background:var(--bg-void);color:var(--text-prime);font-family:var(--font-body);font-size:14px;min-height:100vh;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--text-mute);outline-offset:2px}
+.topbar{background:var(--bg-panel);border-bottom:1px solid var(--border);padding:12px 20px;min-height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;gap:12px;flex-wrap:wrap}
+.topbar-logo-text,.login-logo-text{font-family:var(--font-head);font-size:17px;font-weight:600;letter-spacing:.06em;color:var(--accent-cyan)}
+.topbar-sub,.login-sub{font:500 11.5px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-mute);margin-top:4px}
+.topbar-right{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text-mute);flex-wrap:wrap}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent-green);margin-right:6px}.dot.off{background:var(--zero)}
+.aviso{font-size:13px;line-height:1.5;color:var(--text-mute)}.login-card .aviso{margin-top:14px;text-align:center}.aviso-pie{max-width:1240px;margin:0 auto;padding:0 20px 32px}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 20px 48px}.page-header{margin-bottom:20px}.page-header h1{font:600 30px var(--font-head);letter-spacing:-.02em;margin-bottom:6px}.page-header p{font-size:14px;line-height:1.5;color:var(--text-mute)}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:20px}.stat{background:var(--bg-panel);border:1px solid var(--border);border-radius:12px;padding:14px 16px;min-width:0}.stat:nth-child(3){border-left:3px solid var(--accent-green)}.stat:nth-child(4){border-left:3px solid var(--accent-red)}.stat:nth-child(5){border-left:3px solid var(--accent-amber)}
+.stat-label{font:500 11.5px var(--font-mono);color:var(--text-mute);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}.stat-value{font:600 23px/1.2 var(--font-mono);font-variant-numeric:tabular-nums}.stat-value small{display:block;font:400 13px var(--font-mono);color:var(--text-mute);margin-top:5px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}.tools .count{margin-left:auto;font-size:13px;color:var(--text-mute)}
+select,input[type="text"],input[type="password"],input[type="search"]{background:var(--bg-panel);border:1px solid var(--border);color:var(--text-prime);padding:10px 12px;border-radius:8px;font:400 14px var(--font-body);min-width:0}select:focus,input:focus{border-color:var(--text-mute)}
+.btn{padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg-panel);color:var(--text-prime);font:500 13px var(--font-body);cursor:pointer;white-space:nowrap}.btn:hover{background:var(--bg-hover)}
+.pol{background:var(--bg-panel);border:1px solid var(--border);border-radius:12px;margin-bottom:12px;overflow:hidden}.pol[open]{border-color:var(--accent-cyan)}.pol>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px}.pol>summary::-webkit-details-marker{display:none}.pol>summary:hover{background:var(--bg-card)}.pol>summary::before{content:'\25B8';color:var(--text-mute);font-size:13px;transition:transform .15s}.pol[open]>summary::before{transform:rotate(90deg)}
+.pol-name{font:600 16px var(--font-mono)}.pol-bar{flex:1;min-width:120px;height:6px;background:var(--track);border-radius:4px;overflow:hidden}.pol-pct{font:600 18px var(--font-mono);min-width:55px;text-align:right}.pol-meta{font-size:13px;color:var(--text-mute)}.pol-body{padding:4px 16px 16px;border-top:1px solid var(--border)}.pol-kpis{display:flex;gap:18px;flex-wrap:wrap;font:500 11.5px var(--font-mono);color:var(--text-mute);letter-spacing:.1em;padding:16px 0}.pol-kpis b{color:var(--text-prime);font-size:13px;margin-left:5px}
+.progress-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.progress-card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}.circle-wrap{position:relative;width:92px;height:92px}.circle-wrap svg{transform:rotate(-90deg);width:100%;height:100%}.circle-bg{fill:none;stroke:var(--track);stroke-width:6.5}.circle-fg{fill:none;stroke-width:6.5;stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1)}.circle-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.circle-pct{font:600 20px/1 var(--font-mono)}.circle-lbl{font:500 11px var(--font-mono);color:var(--text-mute);letter-spacing:.1em;margin-top:4px}.progress-info{text-align:center;width:100%;min-width:0}.progress-type{font-size:13px;font-weight:600;margin-bottom:4px;overflow-wrap:anywhere}.progress-counts{font-size:13px;color:var(--text-mute);margin-bottom:8px}.bar-wrap{width:100%;background:var(--track);border-radius:4px;height:5px;overflow:hidden;margin-bottom:10px}.bar-fill{display:block;height:100%;border-radius:4px;width:0;transition:width 1.2s cubic-bezier(.4,0,.2,1)}.time-row{display:flex;justify-content:space-between;gap:4px;width:100%;font-family:var(--font-mono)}.time-row span{color:var(--text-mute);font-size:11px;letter-spacing:.03em}.time-val{font-size:15px;font-weight:600}.time-row>div:nth-child(1) b{color:var(--accent-green)}.time-row>div:nth-child(2) b{color:var(--accent-red)}.time-row>div:nth-child(3) b{color:var(--accent-amber)}.short-label{display:none}
+.empty-state{text-align:center;padding:48px 20px;color:var(--text-mute);font-size:14px;line-height:1.6}.empty-state b{display:block;color:var(--text-prime);font:600 14px var(--font-mono);letter-spacing:.1em;margin-bottom:6px}
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}.login-card{background:var(--bg-panel);border:1px solid var(--border);border-radius:12px;padding:32px;width:380px;max-width:100%}.login-logo{text-align:center;margin-bottom:24px}.login-logo-text{font-size:22px}.login-sub{margin-top:8px}.form-group{margin-bottom:14px}.form-group label{display:block;font:500 11.5px var(--font-mono);color:var(--text-mute);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}.form-group input{width:100%}.login-btn{width:100%;padding:11px;background:var(--bg-card);border:1px solid var(--border);color:var(--text-prime);font:600 14px var(--font-body);border-radius:8px;cursor:pointer;margin-top:8px}.login-btn:hover{background:var(--bg-hover)}.login-btn:disabled{opacity:.5;cursor:wait}.alert-err{padding:10px 12px;border-radius:8px;font-size:13px;margin-bottom:12px;background:var(--bg-card);border:1px solid var(--accent-red);color:var(--accent-red)}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.progress-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.wrap{padding:20px 12px 40px}.topbar{padding:12px}.page-header h1{font-size:26px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(2){grid-column:1/-1;grid-row:1}.tools input,.tools select{width:100%;flex-basis:100%}.tools .count{margin-left:0;flex-basis:100%}.pol>summary{display:grid;grid-template-columns:auto 1fr auto;gap:8px;padding:14px 12px}.pol-name{min-width:0;overflow-wrap:anywhere}.pol-bar{grid-column:1/-1;grid-row:2;width:100%}.pol-meta{grid-column:1/-1;grid-row:3;line-height:1.5}.pol-body{padding:4px 12px 12px}.pol-kpis{gap:10px 14px}.progress-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.progress-card{padding:12px}.circle-wrap{width:78px;height:78px}.circle-pct{font-size:19px}.time-row span.full-label{display:none}.time-row span.short-label{display:inline}}
+@media(prefers-reduced-motion:reduce){.circle-fg,.bar-fill,.pol>summary::before{transition:none}}
+/* Cruce SICUN: usa los mismos colores del tema, independiente del avance. */
+.cruce{display:block;min-width:0;color:var(--text-mute);font-size:13px;line-height:1.5;overflow-wrap:anywhere}.cruce b{font-weight:600}.cruce small{display:block;font-size:11px;color:var(--text-mute)}
+.stats-cruce{grid-template-columns:minmax(0,1fr)}
+@media(max-width:600px){.pol>summary>.cruce{grid-column:1/-1;grid-row:4}}
+
+/* Rentas */
+.tabla{width:100%;border-collapse:collapse;font-size:13px}.tabla th{font:500 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-mute);text-align:left;padding:8px 10px;border-bottom:1px solid var(--border)}
+.tabla td{padding:8px 10px;border-bottom:1px solid var(--border)}.tabla td.n{text-align:right;font-family:var(--font-mono)}.tabla th.n{text-align:right}
+.card{background:var(--bg-panel);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:20px;overflow-x:auto}
+.card h2{font:600 16px var(--font-head);margin-bottom:10px}
+.mini-bar{display:inline-block;width:90px;height:6px;background:var(--track);border-radius:4px;overflow:hidden;vertical-align:middle;margin-right:8px}.mini-bar i{display:block;height:100%}
+.pol-body{padding:0 16px 14px}.tag{font:500 11px var(--font-mono);padding:2px 8px;border-radius:99px;border:1px solid var(--border)}.tag.si{color:var(--accent-green);border-color:var(--accent-green)}.tag.ce{color:var(--accent-blue)}
+</style>
+</head>
+<body>
+
+<noscript><div class="empty-state">Esta p&aacute;gina necesita JavaScript.</div></noscript>
+
+<!-- Cargando -->
+<div class="login-wrap" id="scrCarga"><div class="empty-state">Cargando&hellip;</div></div>
+
+<!-- Ingreso -->
+<div class="login-wrap" id="scrLogin" hidden>
+  <form class="login-card" id="loginForm" autocomplete="on">
+    <div class="login-logo">
+      <div class="login-logo-text">VALIDA CATASTRAL</div>
+      <div class="login-sub">// RENTAS &middot; AVANCE //</div>
+    </div>
+    <div class="alert-err" id="loginError" role="alert" hidden></div>
+    <div class="form-group"><label for="loginUser">Usuario</label><input type="text" id="loginUser" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="usuario"></div>
+    <div class="form-group"><label for="loginPass">Contrase&ntilde;a</label><input type="password" id="loginPass" autocomplete="current-password" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;"></div>
+    <button class="login-btn" id="loginBtn" type="submit">Ingresar</button>
+    <p class="aviso">Tu ingreso y las secciones que abres quedan registrados.</p>
+  </form>
+</div>
+
+<!-- Sin acceso -->
+<div class="login-wrap" id="scrDenegado" hidden>
+  <div class="login-card" style="text-align:center;">
+    <div class="login-logo-text" style="color:var(--accent-amber);">SIN ACCESO</div>
+    <p style="color:var(--text-mute);font-size:13px;line-height:1.6;margin:14px 0 20px;" id="denegadoTxt">Tu cuenta no tiene permiso para ver el avance de Rentas. Pide al administrador que la habilite.</p>
+    <button class="login-btn" type="button" id="denegadoSalir">Cambiar de cuenta</button>
+  </div>
+</div>
+
+<!-- Avance Rentas -->
+<div id="scrApp" hidden>
+  <div class="topbar">
+    <div>
+      <div class="topbar-logo-text">VALIDA CATASTRAL</div>
+      <div class="topbar-sub">Rentas &middot; avance</div>
+    </div>
+    <div class="topbar-right">
+      <span id="actualizado" aria-live="polite"><span class="dot off"></span>Esperando datos&hellip;</span>
+      <a class="btn" href="sicun.html" style="text-decoration:none">Informe SICUN</a>
+      <a class="btn" href="https://validacatastral.github.io/vc-pendientes/rentas.html" target="_blank" rel="noopener" style="text-decoration:none">Pendientes Rentas ↗</a>
+      <button class="btn" type="button" id="refrescar">Refrescar</button>
+      <button class="btn" type="button" id="temaBtn">Claro</button>
+      <button class="btn" type="button" id="salirBtn">Salir</button>
+    </div>
+  </div>
+  <main class="wrap">
+    <div class="page-header">
+      <h1>Avance Rentas</h1>
+      <p>Revisión de códigos de predio y contribuyente contra la base de Rentas (Comas e Independencia), y cierre de manzanas. Se actualiza cuando corre el avance en CONTROL RENTAS.</p>
+    </div>
+    <div class="tools">
+      <select id="distrito" aria-label="Distrito"><option value="">Distrito: todos</option><option value="COMAS">Comas</option><option value="INDEPENDENCIA">Independencia</option></select>
+      <input type="search" id="filtro" placeholder="Buscar polígono&hellip;" aria-label="Buscar polígono" inputmode="numeric" style="min-width:200px;">
+      <select id="orden" aria-label="Ordenar"><option value="pol">Orden: polígono</option><option value="menor">Orden: menor avance</option><option value="mayor">Orden: mayor avance</option></select>
+      <span class="count" id="conteo"></span>
+    </div>
+    <div class="stats" id="stats"></div>
+    <section class="card" id="cardTec" hidden><h2>Por técnico</h2><table class="tabla"><thead><tr><th>Técnico</th><th>Distrito</th><th>Avance</th><th class="n">Asignadas</th><th class="n">Revisadas</th><th class="n">Por revisar</th><th class="n">Observ.</th></tr></thead><tbody id="tecs"></tbody></table></section>
+    <h2 style="font:600 18px var(--font-head);margin:6px 0 12px">Por polígono</h2>
+    <div id="lista"><div class="empty-state">Cargando avance&hellip;</div></div>
+  </main>
+  <footer class="aviso aviso-pie">Tu ingreso y las secciones que abres quedan registrados.</footer>
+</div>
+<script type="module">
+// URL /exec pública del Apps Script de Rentas (proyecto aparte, CONTROL RENTAS).
+const API_URL='https://script.google.com/macros/s/AKfycbzzkPVPsVrmwB7pQJtmR4lV6vLfhJQE2RDtLqaFhb-SswI4O3QubvvAz3Nynd0qNnqrJQ/exec';
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import{getFirestore,doc,onSnapshot,collection,getDoc,addDoc,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import{getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import{initializeAppCheck,ReCaptchaV3Provider}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-app-check.js";
+
+// Mismo proyecto Firebase que el panel (dataforge-mio). Estos valores son publicos por diseno.
+const fCfg={apiKey:"AIzaSyBrTT-bK_UTZLSg6BVMiVviIQmAYFbGo9Q",authDomain:"dataforge-mio.firebaseapp.com",projectId:"dataforge-mio",storageBucket:"dataforge-mio.firebasestorage.app",messagingSenderId:"687282166437",appId:"1:687282166437:web:83772a6d56c52185784b4c"};
+// App con nombre propio: su sesion queda separada de la del panel admin (mismo dominio),
+// asi "Salir" aqui no cierra el panel y se puede probar con la cuenta de revisores.
+const app=initializeApp(fCfg,'rentas');
+// App Check: la clave de sitio reCAPTCHA v3 es publica. El dominio de esta pagina
+// debe estar permitido en esa clave (consola de reCAPTCHA).
+const RECAPTCHA_SITE_KEY="6LfXWiotAAAAAJkUjVREaZ0OGJ007YSqm3R74ImI";
+try{initializeAppCheck(app,{provider:new ReCaptchaV3Provider(RECAPTCHA_SITE_KEY),isTokenAutoRefreshEnabled:true});}catch(e){console.warn('appcheck',e);}
+const db=getFirestore(app);
+const auth=getAuth(app);
+const MAIL='@validacatastral.com';
+
+const $=id=>document.getElementById(id);
+const SCR=['scrCarga','scrLogin','scrDenegado','scrApp'];
+function pantalla(id){SCR.forEach(s=>{$(s).hidden=(s!==id);});}
+function eh(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+const n=v=>{v=+v;return isFinite(v)&&v>0?Math.round(v):0;};
+const pctDe=(rev,filas)=>filas?Math.min(100,Math.round(rev/filas*100)):0;
+const fmt=v=>n(v).toLocaleString('es-PE');
+
+let unsub=null;
+const VIS={pagina:'rentas',ses:'',user:null,hechas:new Set(),gen:0};
+(function(){const a='abcdefghijklmnopqrstuvwxyz0123456789';let s='';try{const r=crypto.getRandomValues(new Uint8Array(12));for(const b of r)s+=a[b%36];}catch(e){for(let i=0;i<12;i++)s+=a[Math.floor(Math.random()*36)];}VIS.ses=s;})();
+function visitasReset(){VIS.gen++;VIS.user=null;VIS.hechas=new Set();}
+// No se registra a los administradores: mismo campo que isAdmin() en las reglas (usuarios/{uid}.role == 'admin').
+async function visitasInit(user){
+ visitasReset();const g=VIS.gen,email=user&&user.email;if(!email)return;
+ try{const sn=await getDoc(doc(db,'usuarios',user.uid));if(g!==VIS.gen)return;if(sn.exists()&&(sn.data()||{}).role==='admin')return;}catch(e){return;}
+ VIS.user={uid:user.uid,email};visita('ingreso');
+}
+// Una vez por carga de página y sección. Si falla, se ignora: sin mensajes ni reintentos.
+function visita(sec){
+ const u=VIS.user;if(!u||VIS.hechas.has(sec)||!/^[a-z0-9_]{2,30}$/.test(sec))return;VIS.hechas.add(sec);
+ try{addDoc(collection(db,'visitas'),{uid:u.uid,usuario:u.email,pagina:VIS.pagina,seccion:sec,ses:VIS.ses,at:serverTimestamp()}).catch(()=>{});}catch(e){}
+}
+
+/* ---------- Sesion ---------- */
+$('loginForm').addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  const u=$('loginUser').value.trim().toLowerCase(),p=$('loginPass').value,err=$('loginError'),btn=$('loginBtn');
+  err.hidden=true;
+  if(!u||!p){err.textContent='Completa usuario y contraseña.';err.hidden=false;return;}
+  btn.disabled=true;
+  try{await signInWithEmailAndPassword(auth,u.indexOf('@')>=0?u:u+MAIL,p);$('loginPass').value='';}
+  catch(e){
+    const c=(e&&e.code)||'';
+    err.textContent=c==='auth/network-request-failed'?'Sin conexión. Revisa tu internet e intenta de nuevo.':c==='auth/too-many-requests'?'Demasiados intentos. Espera unos minutos.':'Usuario o contraseña incorrectos.';
+    err.hidden=false;
+  }
+  btn.disabled=false;
+});
+function salir(){signOut(auth).catch(()=>{});}
+$('salirBtn').addEventListener('click',salir);
+$('denegadoSalir').addEventListener('click',salir);
+
+let datos=null;
+// Mismo permiso que el avance de SICUN: si la cuenta no puede leer sicunAvance, no ve esta página.
+onAuthStateChanged(auth,async user=>{
+  if(!user||user.isAnonymous){visitasReset();datos=null;pantalla('scrLogin');$('loginUser').focus();return;}
+  try{await getDoc(doc(db,'sicunAvance','resumen'));}
+  catch(e){if(e&&e.code==='permission-denied'){pantalla('scrDenegado');return;}}
+  pantalla('scrApp');
+  visitasInit(user);
+  cargar(false);
+});
+
+async function cargar(fresco){
+  try{
+    const url=new URL(API_URL);url.searchParams.set('api','rentas');if(fresco)url.searchParams.set('_',String(Date.now()));
+    const r=await fetch(url,{signal:AbortSignal.timeout(30000),cache:'no-store',credentials:'omit'});
+    const d=await r.json();if(!d.ok)throw Error(d.error||'sin datos');
+    datos=d;$('actualizado').innerHTML='<span class="dot"></span>Actualizado: '+eh(d.publicado||'');pintar();
+  }catch(e){
+    $('actualizado').innerHTML='<span class="dot off"></span>Sin datos';
+    $('lista').innerHTML='<div class="empty-state"><b>NO SE PUDO CARGAR</b>'+eh(e.message||'')+'. Prueba con Refrescar.</div>';
+  }
+}
+$('refrescar').addEventListener('click',()=>{visita('refrescar');cargar(true);});
+
+const colorPct=p=>p>=80?'var(--accent-green)':(p>=20?'var(--accent-amber)':(p>0?'var(--accent-red)':'var(--zero)'));
+const barra=p=>'<span class="mini-bar"><i style="width:'+p+'%;background:'+colorPct(p)+'"></i></span>';
+const abiertos=new Set();
+
+function pintar(){
+  if(!datos)return;
+  const sel=$('distrito').value,q=$('filtro').value.replace(/\D/g,''),ord=$('orden').value;
+  const ds=Object.keys(datos.distritos||{}).filter(k=>!sel||k===sel).map(k=>datos.distritos[k]);
+  let U=0,RV=0,PR=0,OB=0,MZ=0,LI=0,CE=0;
+  ds.forEach(d=>{const t=d.totales||{};U+=n(t.unidades);RV+=n(t.revisadas);PR+=n(t.pendientes)+n(t.parciales);OB+=n(t.observaciones);
+    (d.manzanas||[]).forEach(m=>{MZ++;if(m.lista)LI++;if(m.cerrada)CE++;});});
+  const p=pctDe(RV,U);
+  $('stats').innerHTML=[['Unidades',fmt(U)],['Revisadas',fmt(RV)+'<small>'+p+'%</small>'],['Por revisar',fmt(PR)],['Observaciones',fmt(OB)],['Manzanas listas',fmt(LI)+'<small>de '+fmt(MZ)+'</small>'],['Manzanas cerradas',fmt(CE)+'<small>de '+fmt(MZ)+'</small>']]
+    .map(([k,v])=>'<div class="stat"><div class="stat-label">'+k+'</div><div class="stat-value">'+v+'</div></div>').join('');
+  // Técnicos
+  const filas=[];ds.forEach(d=>Object.keys(d.tecnicos||{}).sort().forEach(t=>{const o=d.tecnicos[t];filas.push({d:d.nombre,t,o});}));
+  $('cardTec').hidden=!filas.length;
+  $('tecs').innerHTML=filas.map(({d,t,o})=>{const pp=pctDe(o.revisadas,o.asignadas);return'<tr><td>'+eh(t)+'</td><td>'+(d==='COMAS'?'Comas':'Indep.')+'</td><td>'+barra(pp)+'<b style="font-family:var(--font-mono)">'+pp+'%</b></td><td class="n">'+fmt(o.asignadas)+'</td><td class="n">'+fmt(o.revisadas)+'</td><td class="n">'+fmt(n(o.pendientes)+n(o.parciales))+'</td><td class="n" style="'+(o.calidad?'color:var(--accent-red)':'')+'">'+fmt(o.calidad)+'</td></tr>';}).join('');
+  // Polígonos
+  const pols={};ds.forEach(d=>(d.manzanas||[]).forEach(m=>{const k=m.pol;const o=pols[k]||(pols[k]={pol:k,dist:d.nombre,mz:[],u:0,r:0,li:0,ce:0});o.mz.push(m);o.u+=n(m.unidades);o.r+=n(m.revisadas);if(m.lista)o.li++;if(m.cerrada)o.ce++;}));
+  let lista=Object.values(pols).filter(o=>!q||o.pol.includes(q));
+  lista.sort(ord==='pol'?(a,b)=>a.pol.localeCompare(b.pol):ord==='menor'?(a,b)=>pctDe(a.r,a.u)-pctDe(b.r,b.u):(a,b)=>pctDe(b.r,b.u)-pctDe(a.r,a.u));
+  $('conteo').textContent=lista.length+' polígonos';
+  if(!lista.length){$('lista').innerHTML='<div class="empty-state"><b>SIN POLÍGONOS</b>No hay datos para este filtro.</div>';return;}
+  $('lista').innerHTML=lista.map(o=>{const pp=pctDe(o.r,o.u),c=colorPct(pp);
+    return'<details class="pol" data-pol="'+eh(o.pol)+'"'+(abiertos.has(o.pol)?' open':'')+'><summary><span class="pol-name">'+eh(o.pol)+'</span><span class="pol-meta">'+(o.dist==='COMAS'?'Comas':'Indep.')+'</span>'+
+      '<span class="pol-bar"><span class="bar-fill" style="display:block;height:100%;width:'+pp+'%;background:'+c+'"></span></span><span class="pol-pct" style="color:'+c+'">'+pp+'%</span>'+
+      '<span class="pol-meta">'+fmt(o.r)+' / '+fmt(o.u)+' unidades · '+o.li+' listas · '+o.ce+' cerradas de '+o.mz.length+' manzanas</span></summary>'+
+      '<div class="pol-body"><table class="tabla"><thead><tr><th>Sec-Mz</th><th>Responsable</th><th class="n">Unidades</th><th class="n">Revisadas</th><th>Lista</th><th>Cierre</th></tr></thead><tbody>'+
+      o.mz.slice().sort((a,b)=>a.smz.localeCompare(b.smz)).map(m=>'<tr><td style="font-family:var(--font-mono)">'+eh(m.smz)+'</td><td>'+eh(m.resp||'—')+'</td><td class="n">'+fmt(m.unidades)+'</td><td class="n">'+fmt(m.revisadas)+'</td><td>'+(m.lista?'<span class="tag si">SÍ</span>':'—')+'</td><td>'+(m.cierre?'<span class="tag ce">'+eh(m.cierre)+'</span>':'—')+'</td></tr>').join('')+
+      '</tbody></table></div></details>';}).join('');
+}
+$('lista').addEventListener('toggle',e=>{const d=e.target.closest&&e.target.closest('details');if(!d)return;const k=d.dataset.pol;if(d.open){abiertos.add(k);visita('poligono');}else abiertos.delete(k);},true);
+['distrito','orden'].forEach(id=>$(id).addEventListener('change',()=>{visita('filtro');pintar();}));
+$('filtro').addEventListener('input',pintar);
+/* ---------- Tema ---------- */
+function temaPinta(){$('temaBtn').textContent=document.documentElement.getAttribute('data-tema')==='claro'?'Oscuro':'Claro';}
+$('temaBtn').addEventListener('click',()=>{
+  const claro=document.documentElement.getAttribute('data-tema')==='claro';
+  if(claro)document.documentElement.removeAttribute('data-tema');else document.documentElement.setAttribute('data-tema','claro');
+  try{localStorage.setItem('vc-sicun-theme',claro?'oscuro':'claro');}catch(e){}
+  temaPinta();
+});
+temaPinta();
+</script>
+</body>
+</html>
