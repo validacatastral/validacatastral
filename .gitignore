@@ -1,0 +1,3 @@
+# Las bases de Rentas (nombres y DNI) nunca van al repo: solo en Firestore
+*.vcr
+*.xlsx

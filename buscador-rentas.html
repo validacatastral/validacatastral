@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Buscador de Rentas · ValidaCatastral</title>
+<!-- ValidaCatastral ©diegocampos · Uso interno. Este archivo es público y NO contiene datos: las bases están en Firestore y solo las lee quien inicia sesión y tiene acceso. -->
+<script>try{const t=JSON.parse(localStorage.getItem('rentas-tema'));if(t)document.documentElement.dataset.t=t}catch(e){}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#262624);--ink:light-dark(#1f1e1d,#f0eee6);--mut:light-dark(#66635b,#b5b0a4);--line:light-dark(#dedbd0,#47453f);--field:light-dark(#f3ddd1,#43322a);--head:light-dark(#f0eee6,#31302d);--sel:light-dark(#f8e6dc,#55392d);--acc:light-dark(#a84a27,#e9a185);--ok:light-dark(#22633f,#85cfa2);--warn:light-dark(#a11f2b,#f3a5a5);--box:light-dark(#fff,#1f1e1d)}
+:root[data-t=light]{color-scheme:light}:root[data-t=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1{font:700 clamp(28px,4vw,38px)/1.05 "Space Grotesk",Inter,sans-serif;margin:0}
+.w{padding-inline:max(16px,3vw)}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select,.q input{min-height:44px;border:1.5px solid var(--ink);background:var(--box);border-radius:6px;padding:0 14px}
+button{cursor:pointer;font-weight:500}button:hover{background:var(--sel)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.scroll{overflow-x:auto}[hidden]{display:none!important}
+small,.s{font-size:14px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--field);padding-block:22px 0}
+.t{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between}
+.t small{color:var(--ink)}
+.fila{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px}.ds{display:flex;flex-wrap:wrap;margin-top:16px}.ds button{border-radius:0;background:transparent}.ds button:first-child{border-radius:6px 0 0 6px;border-inline-end:0}.ds button:last-child{border-radius:0 6px 6px 0}.ds button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+nav{display:flex;gap:4px;margin-top:18px}
+nav button{border:0;background:transparent;border-radius:6px 6px 0 0;padding:0 18px}
+nav button[aria-selected=true]{background:var(--bg);font-weight:600}
+main{padding-block:20px 40px}
+.q{display:grid;grid-template-columns:minmax(0,1fr) 84px 84px auto auto auto;gap:8px}
+.q input{font-size:20px;font-weight:600;width:100%}.q .ml{font-size:16px;padding:0 10px}
+.ex{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px;align-items:center}
+.ex button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.ex button{min-height:36px;border-color:var(--line);font-size:14px;padding:0 11px}
+.pre{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.pre div{padding:10px 12px;border-inline-end:1px solid var(--line);font-size:14px}
+.pre div:last-child{border:0}.pre b{display:block;font-size:14px}.tag{display:inline-block;font-size:13px;font-weight:600;border:1px solid currentColor;border-radius:4px;padding:0 6px;margin-top:4px}.pre .tag{display:inline-block}.pre div:not(.si){color:var(--mut)}.pre .si{background:var(--field)}.pre span{display:block}
+#msg{margin:12px 0;font-weight:500}#msg p{margin:4px 0}#msg .o{color:var(--warn)}
+@media(max-width:700px){.q{grid-template-columns:1fr 1fr}#q{grid-column:1/-1}.pre{grid-auto-flow:row}.pre div{border-inline-end:0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;padding:7px 12px}}
+#fi{margin-top:22px;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden}
+#fi .h{background:var(--field);padding:14px 16px}#fi h2{font:700 22px/1.2 "Space Grotesk",Inter,sans-serif;margin:0}#fi h3{font-size:16px;margin:0 0 8px}
+#fi .b{padding:16px;display:grid;gap:22px}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 20px;margin:0}dt{font-size:14px;color:var(--mut)}dd{margin:0;font-weight:500}
+#fi table{border:1px solid var(--line);border-width:1px 0 0 1px}#fi th{padding:8px 9px}#fi td{cursor:auto;user-select:text;-webkit-user-select:text}
+#fi .n{text-align:end}#fi tr.rep td{color:var(--warn)}#fi tr.act td{background:var(--sel)}#fi p{margin:8px 0 0}
+#fi .o{color:var(--warn);font-weight:500}#fi .ac{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#fi .ac button{font-size:15px}
+#fi blockquote{margin:0;padding:12px 14px;background:var(--head);border-radius:6px}#fi td.df{background:var(--sel);font-weight:600}#fi code{font:600 15px ui-monospace,Consolas,monospace}
+.l2{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px;align-items:start}
+textarea{width:100%;height:230px;border:1.5px solid var(--ink);border-radius:6px;background:var(--box);padding:10px;font-size:16px;tab-size:14}
+.l2 label{display:block;font-weight:600;margin-bottom:4px}.l2 select{width:100%;margin:4px 0 12px}
+@media(max-width:900px){.l2{grid-template-columns:minmax(0,1fr)}textarea{height:150px}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 8px}.bar .s{margin-inline-end:auto}.bar button{font-size:15px;padding:0 12px}
+.pal{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}.pal button{min-height:36px;font-size:14px;padding:0 11px;border-color:var(--line)}.pal .sw{width:36px;padding:0;border-color:var(--ink)}.pal label{display:flex;gap:6px;align-items:center;font-size:14px;min-height:36px;padding-inline:4px;cursor:pointer}.pal input{width:18px;height:18px;accent-color:var(--acc)}
+:root{--h1:light-dark(#fff2a8,#6b5b12);--h2:light-dark(#c9ecc9,#2d5c39);--h3:light-dark(#c5e2f7,#24506e);--h4:light-dark(#f9c9d4,#74303f)}
+.grid{border:1px solid var(--line);border-radius:6px;max-height:62vh;overflow:auto}
+table{border-collapse:separate;border-spacing:0;font-size:14px;width:100%}
+th,td{border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 9px;text-align:start;white-space:nowrap}
+thead{position:sticky;top:0;z-index:1}th{background:var(--head);padding:0}
+th button,th input{display:block;border-radius:0}
+th button{border:0;background:none;min-height:38px;width:100%;text-align:start;font-weight:600;font-size:14px;padding:0 9px;white-space:nowrap}
+th input{width:100%;min-width:74px;min-height:34px;border:0;border-top:1px solid var(--line);background:var(--box);padding:0 9px;font-size:14px}
+td{cursor:cell;user-select:none;-webkit-user-select:none}td.k{color:var(--acc);font-weight:600}td.on{background:var(--sel);box-shadow:inset 0 0 0 1px var(--acc)}
+td.h1{background:var(--h1)!important}td.h2{background:var(--h2)!important}td.h3{background:var(--h3)!important}td.h4{background:var(--h4)!important}
+td.ok{color:var(--ok);font-weight:600}td.no{color:var(--mut)}td.wa{color:var(--warn);font-weight:600}
+td.v{padding:22px;color:var(--mut);cursor:default}
+#fi td{white-space:nowrap}#fi td.w{white-space:normal;min-width:180px}
+.caja{max-width:400px;margin:10vh auto;padding:28px;border:1.5px solid var(--ink);border-radius:8px;background:var(--box)}.caja label{display:block;font-weight:600;margin:14px 0 4px}.caja input{width:100%;min-height:44px;border:1.5px solid var(--ink);border-radius:6px;background:var(--box);padding:0 12px;font-size:16px}.caja button{width:100%;margin-top:18px}
+.o{color:var(--warn);font-weight:500}.quien{display:flex;gap:10px;align-items:center;font-size:14px}.quien button{min-height:36px;font-size:14px}
+.adm{display:grid;gap:28px;max-width:720px}.adm h2{font-size:20px;margin:0 0 6px}.adm ul{list-style:none;padding:0;margin:12px 0}.adm li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.adm li button{min-height:36px;font-size:14px}.fl{display:flex;flex-wrap:wrap;gap:8px}.fl input{flex:1 1 220px;min-height:44px;border:1.5px solid var(--ink);border-radius:6px;background:var(--box);padding:8px 12px;font-size:16px}
+#carga{min-height:22px;font-size:14px;color:var(--mut);margin-top:8px}button:disabled{opacity:.5;cursor:wait}
+</style></head><body>
+<div id="scrLogin" class="w" hidden><form class="caja" id="loginForm"><h1>Buscador de Rentas</h1><p class="s">Entra con el mismo usuario del Informe SICUN.</p>
+<label for="loginUser">Usuario</label><input id="loginUser" autocomplete="username" autocapitalize="none" spellcheck="false">
+<label for="loginPass">Contraseña</label><input id="loginPass" type="password" autocomplete="current-password">
+<p class="o" id="loginError" role="alert"></p><button id="loginBtn">Ingresar</button><p class="s">Contiene datos personales. Úsalo solo para la revisión.</p></form></div>
+<div id="scrDenegado" class="w" hidden><div class="caja"><h1>Sin acceso</h1><p>Tu cuenta no tiene permiso para el buscador de Rentas. Pide al administrador que la habilite.</p><button id="denSalir">Cambiar de cuenta</button></div></div>
+<div id="scrApp" hidden>
+<header class="w"><div class="t"><h1>Buscador de Rentas</h1><div class="quien"><span id="quien"></span><button id="salir">Salir</button></div></div>
+<div class="fila"><div class="ds" role="group" aria-label="Distrito"><button id="d-COMAS">Comas</button><button id="d-INDEPENDENCIA">Independencia y San Martín</button></div><div class="ds" role="group" aria-label="Colores"><button id="t-light">Claro</button><button id="t-dark">Oscuro</button></div></div>
+<nav role="tablist"><button role="tab" id="tb-buscar" aria-selected="true">Buscar</button><button role="tab" id="tb-lista" aria-selected="false">Pegar lista</button><button role="tab" id="tb-admin" aria-selected="false" hidden>Administrar</button></nav></header>
+<main class="w">
+<section id="v-buscar">
+<form class="q" id="fbus"><input id="q" aria-label="Qué buscar" placeholder="Código, nombre, DNI o dirección" autocomplete="off" spellcheck="false">
+<input class="ml" id="fmz" aria-label="Manzana" placeholder="Mz" autocomplete="off"><input class="ml" id="flt" aria-label="Lote" placeholder="Lote" autocomplete="off">
+<select id="modo" aria-label="Buscar como"><option value="todo">En todo</option><option value="p">Predio</option><option value="c">Contribuyente</option><option value="n">Nombre o DNI</option><option value="d">Dirección</option></select>
+<button>Buscar</button><button type="button" id="limpia">Limpiar</button></form>
+<div id="carga" aria-live="polite"></div>
+<div class="ex" id="bas" role="group" aria-label="Bases que se muestran"></div>
+<div class="pre" id="pre"></div><div id="msg" aria-live="polite"></div><div id="dos" class="ex" hidden></div>
+<div id="g1"></div><article id="fi" hidden aria-live="polite"></article></section>
+<section id="v-lista" hidden><div class="l2"><div><label for="lst">Predio y contribuyente</label><textarea id="lst" spellcheck="false" aria-describedby="lh"></textarea>
+<button id="rev" type="button">Revisar lista</button><div class="s" id="lh" aria-live="polite">Copia las dos columnas de tu Excel y pégalas aquí, hasta 1000 filas. El contribuyente es opcional.</div></div>
+<div><div id="g2"></div><div id="g3"></div></div></div></section>
+<section id="v-admin" hidden><div class="adm">
+<div><h2>Cargar bases</h2><p class="s">Elige el archivo .vcr de cada distrito. Si se corta, elige el mismo archivo y sigue donde quedó.</p><div class="fl"><input type="file" id="arch" accept=".vcr" aria-label="Archivo de bases"><button id="sube" type="button">Subir</button></div><p id="esub" aria-live="polite"></p></div>
+<div><h2>Quién puede entrar</h2><p class="s">Usuarios del Informe SICUN. Puedes escribir varios, separados por coma.</p><form class="fl" id="facc"><input id="uacc" aria-label="Usuarios" autocapitalize="none" spellcheck="false" placeholder="usuario"><button>Dar acceso</button></form><p id="eacc" class="s" aria-live="polite"></p><ul id="acc"></ul></div>
+</div></section>
+</main></div>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import{getFirestore,doc,collection,getDoc,getDocs,setDoc,deleteDoc,serverTimestamp,Bytes}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import{getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import{initializeAppCheck,ReCaptchaV3Provider}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-app-check.js";
+// Mismo proyecto y misma sesión que sicun.html. Estos valores son públicos por diseño.
+const fCfg={apiKey:"AIzaSyBrTT-bK_UTZLSg6BVMiVviIQmAYFbGo9Q",authDomain:"dataforge-mio.firebaseapp.com",projectId:"dataforge-mio",storageBucket:"dataforge-mio.firebasestorage.app",messagingSenderId:"687282166437",appId:"1:687282166437:web:83772a6d56c52185784b4c"};
+const app=initializeApp(fCfg,'sicun');
+const RECAPTCHA_SITE_KEY="6LfXWiotAAAAAJkUjVREaZ0OGJ007YSqm3R74ImI";
+try{initializeAppCheck(app,{provider:new ReCaptchaV3Provider(RECAPTCHA_SITE_KEY),isTokenAutoRefreshEnabled:true})}catch(e){console.warn('appcheck',e)}
+const db=getFirestore(app),auth=getAuth(app),MAIL='@validacatastral.com';
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+// ====== Datos ======
+// Las bases viven en Firestore (rentasDatos/{DISTRITO}/v{version}/{trozo}), comprimidas. Este archivo NO contiene datos.
+//   p{i}: predios (100 por trozo) · c{i}: contribuyentes (300) · n-/d-/i-/m-: índices de nombre, dirección, documento y manzana|lote
+const B=[['Comas 15-06-2026','COMAS','Vigente'],['Comas 17-05-2026','COMAS','Anterior'],['Comas 18-07-2024','COMAS','Anterior'],['Independencia 23-09-2025','INDEPENDENCIA','Única base'],['San Martín 25-07-2024','INDEPENDENCIA','Única base']];
+const META={COMAS:null,INDEPENDENCIA:null},trozos=new Map();
+async function gunzip(u8){return JSON.parse(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}
+function trozo(id){
+ const M=META[st.dist],k=st.dist+'/'+M.version+'/'+id;
+ if(!trozos.has(k)){const p=getDoc(doc(db,'rentasDatos',st.dist,'v'+M.version,id)).then(s=>s.exists()?gunzip(s.data().z.toUint8Array()):{});p.catch(()=>trozos.delete(k));trozos.set(k,p)}
+ return trozos.get(k)}
+const cual=(lim,n)=>{let a=0,z=lim.length-1,r=-1;while(a<=z){const m=(a+z)>>1;if(lim[m]<=n){r=m;a=m+1}else z=m-1}return r};
+const red=x=>Math.round(x*100)/100,suma=l=>red(l.reduce((a,x)=>a+(Number(x[8])||0),0));
+const nivs=l=>new Set(l.map(x=>x[0].replace(/^0+(?=.)/,''))).size;
+async function predio(n){
+ const i=cual(META[st.dist].lp,n);if(i<0)return[];
+ const L=(await trozo('p'+i))[n]||[],all=L.map(([b,c,pc,mz,lt,hab,dir,uso,cp,at,atc,ac,acc,nom,dni,k])=>({b,base:B[b][0],tipo:B[b][2],p:n,c,pc,mz,lt,hab,dir,uso,cp,at,atc,ac,acc,nom,dni,k,pis:nivs(k),sum:suma(k)}));
+ all.forEach(r=>Object.defineProperty(r,'all',{value:all,enumerable:false}));return all}
+async function contrib(c){const i=cual(META[st.dist].lc,c);return i<0?null:(await trozo('c'+i))[c]||null}
+const abre=l=>{let a=0;return l.map(x=>a+=x)};
+const nz=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
+const STOP=new Set('AV JR CLL CA CALLE PSJE PJE URB NRO NUM MZ MZN LT LTE LOTE DE DEL LA LAS LOS EL Y EN AH PJ PP JJ AAHH ASOC COOP VIV'.split(' '));
+const pal=s=>nz(s).split(/[^A-Z0-9]+/).filter(Boolean),claves=s=>pal(s).filter(t=>!STOP.has(t));
+const lote=s=>nz(s).replace(/\s/g,'').replace(/^0+(?=.)/,'');
+async function indice(pre,t){ // códigos cuyo texto tiene una palabra que empieza con t
+ const s=t.slice(0,2);if(!META[st.dist].ix[pre].includes(s))return new Set();
+ const T=await trozo(pre+'-'+s),r=new Set();for(const k in T)if(t.length>1?k.startsWith(t):k===t)for(const x of abre(T[k]))r.add(x);return r}
+async function cruce(pre,ts){let r=null;for(const s of await Promise.all(ts.map(t=>indice(pre,t))))r=r?new Set([...r].filter(x=>s.has(x))):s;return r||new Set()}
+const hx=s=>[...s].reduce((a,c,i)=>a+c.charCodeAt(0)*(i+1),0)%64;
+async function porLote(mz,lt){const s=String(hx(mz));if(!META[st.dist].ix.m.includes(s))return new Set();const T=await trozo('m-'+s),r=new Set();for(const k in T){const[a,b]=k.split('|');if(a===mz&&(!lt||b===lt))for(const x of abre(T[k]))r.add(x)}return r}
+async function porTandas(l,f,n=8){const r=new Array(l.length);let i=0;await Promise.all(Array.from({length:Math.min(n,l.length)},async()=>{while(i<l.length){const j=i++;r[j]=await f(l[j],j)}}));return r}
+
+// ====== Códigos ======
+// San Martín en SICUN: contribuyente SM + 10 dígitos (12), predio SM + 23 dígitos (25)
+const smC=n=>'SM'+String(n).padStart(10,'0'),smP=n=>'SM'+String(n).padStart(23,'0');
+const ori=x=>{const t=String(x).toUpperCase().replace(/\s/g,'');return/S[MN]P?\d/.test(t)?4:/I[NM]\d/.test(t)?3:null};
+const num=s=>{const t=nz(s).replace(/(SMP|SM|SN|IN|IM)(?=[\s\d])/,'').replace(/[\s'"]/g,'');return/^\d{1,25}$/.test(t)?Number(t):null};
+const m2=v=>v===''||v==null?'Sin dato':Number(v).toLocaleString('es-PE',{maximumFractionDigits:2})+' m²';
+const plural=(n,a,b)=>n.toLocaleString('es-PE')+' '+(n===1?a:b);
+const st={v:'buscar',q:'',mz:'',lt:'',cmp:null,ver:'',modo:'todo',dist:'COMAS',lim:60,bas:{COMAS:'',INDEPENDENCIA:''},pin:{}};
+const ids=()=>[0,1,2,3,4].filter(b=>B[b][1]===st.dist);
+const leer=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},guardar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+Object.assign(st.bas,leer('rentas-bas',{}));st.pin=leer('rentas-pinta',{});
+
+/* resaltado: por tabla, fila y columna; queda guardado en este navegador */
+const COL=[[1,'Amarillo','FFF2A8'],[2,'Verde','C9ECC9'],[3,'Celeste','C5E2F7'],[4,'Rosado','F9C9D4']];
+const guardaPin=()=>guardar('rentas-pinta',st.pin);
+const rid=r=>r.b!==undefined?r.b+'|'+r.p+'|'+r.c:r.p+'|'+r.c;
+/* tabla tipo hoja: orden, filtros, seleccion, copiar, descargar */
+function grid(host,cols,file,onSearch,onPick){
+ const pin=()=>st.pin[file]||(st.pin[file]={}),hs=[];let solo=false,fila=false;
+ let aviso='',data=[],view=[],sort=null,f={},a=null,z=null,drag=false;
+ host.innerHTML='<div class="bar"><span class="s"></span><button data-x="s" hidden></button><button data-x="c">Copiar</button><button data-x="d">Descargar Excel</button></div><div class="pal" role="group" aria-label="Resaltar"><span class="s">Resaltar:</span>'+COL.map(([k,t])=>`<button class="sw" data-h="${k}" style="background:var(--h${k})" title="${t}" aria-label="Resaltar en ${t.toLowerCase()}"></button>`).join('')+'<button data-h="">Sin color</button><button data-u>Deshacer</button><label><input type="checkbox" data-f> Fila completa</label><label><input type="checkbox" data-o> Ver solo lo resaltado</label></div><div class="grid" tabindex="0" aria-label="Resultados"><table><thead><tr>'+cols.map((c,i)=>`<th><button data-i="${i}">${E(c.t)}</button><input data-i="${i}" id="${file}-f${i}" aria-label="Filtrar ${E(c.t)}" placeholder="Filtrar"></th>`).join('')+'</tr></thead><tbody></tbody></table></div>';
+ const tb=host.querySelector('tbody'),info=host.querySelector('.s'),bs=host.querySelector('[data-x=s]'),bc=host.querySelector('[data-x=c]'),bd=host.querySelector('[data-x=d]');
+ const val=(r,c)=>r[c.k]??'';
+ const rg=()=>a&&{r0:Math.min(a[0],z[0]),r1:Math.max(a[0],z[0]),c0:Math.min(a[1],z[1]),c1:Math.max(a[1],z[1])};
+ const text=()=>{const g=rg();if(!g)return[cols.map(c=>c.t)].concat(view.map(r=>cols.map(c=>val(r,c)))).map(l=>l.join('\t')).join('\n');return view.slice(g.r0,g.r1+1).map(r=>cols.slice(g.c0,g.c1+1).map(c=>val(r,c)).join('\t')).join('\n')};
+ function paint(){const g=rg(),P=pin();for(const td of tb.querySelectorAll('td[data-c]')){const r=+td.dataset.r,c=+td.dataset.c;td.classList.toggle('on',!!g&&r>=g.r0&&r<=g.r1&&c>=g.c0&&c<=g.c1);const h=P[rid(view[r])+'#'+cols[c].k];for(const[k]of COL)td.classList.toggle('h'+k,h===k)}
+  onPick?.(view[z?z[0]:0]);
+  const cell=g&&g.r0===g.r1&&g.c0===g.c1?view[g.r0]:null,c=g&&cols[g.c0],n=g?(g.r1-g.r0+1)*(g.c1-g.c0+1):0;
+  bs.hidden=!(cell&&c.find&&val(cell,c)!=='');if(!bs.hidden){bs.textContent='Buscar '+val(cell,c);bs.onclick=()=>onSearch(val(cell,c),c.find)}
+  bc.textContent=n>0?(n===1?'Copiar celda':`Copiar ${n} celdas`):'Copiar todo';
+  info.textContent=`${view.length} de ${data.length} filas`}
+ function draw(){a=z=null;const pk=solo?new Set(Object.keys(pin()).map(k=>k.split('#')[0])):null;view=data.filter(r=>(!pk||pk.has(rid(r)))&&cols.every((c,i)=>!f[i]||nz(val(r,c)).includes(nz(f[i]))));
+  if(sort){const c=cols[sort.i];view=[...view].sort((x,y)=>{const p=val(x,c),q=val(y,c);return (typeof p==='number'&&typeof q==='number'?p-q:String(p).localeCompare(String(q),'es',{numeric:true}))*sort.d})}
+  host.querySelectorAll('th button').forEach((b,i)=>{b.textContent=cols[i].t+(sort&&sort.i===i?(sort.d>0?' ↑':' ↓'):'')});
+  tb.innerHTML=view.map((r,i)=>'<tr>'+cols.map((c,j)=>`<td data-r="${i}" data-c="${j}" class="${c.find?'k':c.cls?c.cls(val(r,c)):''}">${E(val(r,c))}</td>`).join('')+'</tr>').join('')||`<tr><td class="v" colspan="${cols.length}">${data.length?(solo?'No hay celdas resaltadas en estos resultados.':'Ningún resultado con esos filtros.'):aviso||'Sin resultados. Revisa el código o busca por nombre.'}</td></tr>`;paint()}
+ host.querySelectorAll('th button').forEach((b,i)=>b.onclick=()=>{sort=sort&&sort.i===i?(sort.d>0?{i,d:-1}:null):{i,d:1};draw()});
+ host.querySelectorAll('th input').forEach((n,i)=>n.oninput=()=>{f[i]=n.value.trim();draw()});
+ const at=e=>{const t=e.target.closest&&e.target.closest('td[data-c]');return t&&[+t.dataset.r,+t.dataset.c]};
+ tb.addEventListener('mousedown',e=>{const p=at(e);if(!p)return;if(e.shiftKey&&a)z=p;else a=z=p;drag=true;paint()});
+ tb.addEventListener('mouseover',e=>{const p=drag&&at(e);if(p){z=p;paint()}});addEventListener('mouseup',()=>drag=false);
+ tb.addEventListener('dblclick',e=>{const p=at(e);if(p&&cols[p[1]].find)onSearch(val(view[p[0]],cols[p[1]]),cols[p[1]].find)});
+ host.querySelector('.grid').addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const d={ArrowDown:[1,0],ArrowUp:[-1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];if(!d||!view.length)return;e.preventDefault();const o=z||[0,0],n=a?[Math.max(0,Math.min(view.length-1,o[0]+d[0])),Math.max(0,Math.min(cols.length-1,o[1]+d[1]))]:[0,0];z=n;if(!e.shiftKey||!a)a=n;paint();tb.querySelector('.on')?.scrollIntoView({block:'nearest',inline:'nearest'})});
+ document.addEventListener('copy',e=>{if(host.offsetParent===null||!a||/INPUT|TEXTAREA/.test(document.activeElement.tagName)||String(getSelection()))return;e.clipboardData.setData('text/plain',text());e.preventDefault();info.textContent='Copiado. Pégalo en tu Excel.'});
+ bc.onclick=async()=>{try{await navigator.clipboard.writeText(text());info.textContent='Copiado. Pégalo en tu Excel.'}catch{info.textContent='No se pudo copiar con el botón. Usa Ctrl + C.'}};
+ bd.onclick=async()=>{try{info.textContent='Preparando el archivo…';const X=await xlsx();const ws=X.utils.aoa_to_sheet([cols.map(c=>c.t)].concat(view.map(r=>cols.map(c=>val(r,c)))));view.forEach((x,i)=>cols.forEach((c,j)=>{const h=pin()[rid(x)+'#'+c.k],o=ws[X.utils.encode_cell({r:i+1,c:j})];if(h&&o)o.s={fill:{patternType:'solid',fgColor:{rgb:COL[h-1][2]}}}}));cols.forEach((c,j)=>{ws[X.utils.encode_cell({r:0,c:j})].s={font:{bold:true}}});ws['!cols']=cols.map(c=>({wch:c.w||14}));const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,'Resultado');baja(file+'.xlsx',new Blob([X.write(wb,{type:'array',bookType:'xlsx'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));info.textContent='Archivo descargado.'}catch(x){info.textContent='No se descargó el archivo.'}};
+ host.querySelector('.pal').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if('u'in b.dataset){if(!hs.length){info.textContent='No hay nada que deshacer.';return}st.pin[file]=JSON.parse(hs.pop());guardaPin();solo?draw():paint();return}
+  const g=rg();if(!g){info.textContent='Primero selecciona las celdas y luego elige el color.';return}
+  hs.push(JSON.stringify(pin()));const P=pin(),h=+b.dataset.h;for(let i=g.r0;i<=g.r1;i++)for(let j=fila?0:g.c0;j<=(fila?cols.length-1:g.c1);j++){const k=rid(view[i])+'#'+cols[j].k;if(h)P[k]=h;else delete P[k]}
+  guardaPin();solo?draw():paint()};
+ host.querySelector('[data-f]').onchange=e=>fila=e.target.checked;host.querySelector('[data-o]').onchange=e=>{solo=e.target.checked;draw()};
+ return{set(d,t){data=d;aviso=t||'';draw()}}}
+const baja=(n,b)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+let xp;const xlsx=()=>xp||=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js';s.integrity='sha384-OUW9euuUyxyHcAhTqbhI+Iyb8LMssXt/cpz0yXhs9UWG2/R/uaWdakx/4cfww7Vb';s.crossOrigin='anonymous';s.onload=()=>ok(window.XLSX);s.onerror=()=>{xp=null;no()};document.head.append(s)});
+
+const go=(q,m,mz,lt)=>{st.q=String(q);st.modo=m||'todo';st.mz=mz||'';st.lt=lt||'';st.ver='';st.lim=60;show('buscar');sync();buscar();scrollTo(0,0)};
+const llave=r=>r.b+'|'+r.p+'|'+r.c,sm=r=>r.b===4;
+const corta=b=>B[b][0].replace(/^Comas /,'');
+// Texto de sustento: base y fecha, códigos, ubicación y construcción. Sin nombre ni documento (SUSTENTO CRUCE sale en una página pública).
+function sustento(r){
+ let t=`Rentas ${r.base}${r.tipo==='Anterior'?' (base anterior)':''}: predio ${sm(r)?smP(r.p):r.p}, contribuyente ${sm(r)?smC(r.c):r.c}${r.pc===''?'':` (${r.pc} %)`}`;
+ const u=[r.mz&&'Mz '+r.mz,r.lt&&'Lt '+r.lt].filter(Boolean).join(' ');if(u)t+=', '+u;
+ t+=r.k.length?`, ${plural(r.pis,'nivel','niveles')}, ${m2(r.ac)}.`:', sin construcciones.';
+ if(st.dist==='COMAS'){if(!r.all.some(x=>x.b===0))t+=' No figura en la vigente (15-06-2026).';
+  const ig=[],di=[];for(const b of ids())if(b!==r.b){const l=r.all.filter(x=>x.b===b);if(l.length)l.some(x=>x.c===r.c)?ig.push(corta(b)):di.push(`${corta(b)} (contribuyente ${l.map(x=>x.c).join(', ')})`)}
+  if(ig.length)t+=' Mismo contribuyente en '+ig.join(' y ')+'.';if(di.length)t+=' Otro contribuyente en '+di.join(' y ')+'.'}
+ return t}
+const campos=[['Base',r=>r.base],['Contribuyente',r=>r.c],['Titular',r=>r.nom],['DNI / RUC',r=>r.dni],['Condominio',r=>r.pc===''?'':r.pc+' %'],['Manzana',r=>r.mz],['Lote',r=>r.lt],['Habilitación',r=>r.hab],['Dirección',r=>r.dir],['Uso',r=>r.uso],['Área de terreno',r=>m2(r.at)],['Niveles',r=>r.pis],['Área construida',r=>m2(r.ac)],['Nivel por nivel',r=>r.k.map(x=>`${x[0]}: ${x[8]} m² (${x[1]})`).join('; ')]];
+let fk='';
+function ficha(r){
+ const f=$('fi');f.hidden=!r;if(!r){fk='';return}const fij=st.cmp&&llave(st.cmp)!==llave(r)?st.cmp:null,key=llave(r)+'/'+(st.cmp?llave(st.cmp):'');if(key===fk)return;fk=key;
+ const l=r.k,d=(t,v,i)=>`<div><dt>${t}</dt><dd${i?` id="${i}"`:''}>${E(v===''||v==null?'Sin dato':v)}</dd></div>`,cab=h=>'<tr>'+h.map(x=>`<th class="${/m²|Niveles|Año/.test(x)?'n':''}">${E(x)}</th>`).join('')+'</tr>';
+ const porB=ids().map(b=>r.all.find(x=>x.b===b&&x.c===r.c)||r.all.find(x=>x.b===b)).filter(Boolean),dif=[];
+ for(let i=porB.length-1;i>0;i--){const a=porB[i],z=porB[i-1],p=z.pis-a.pis,q=red((Number(z.ac)||0)-(Number(a.ac)||0));if(p||q)dif.push(`De ${a.base} a ${z.base}: ${p?(p>0?'+':'')+p+(Math.abs(p)===1?' nivel, ':' niveles, '):''}${q>0?'+':''}${m2(q)}.`)}
+ const noc=l.length&&Math.abs((Number(r.ac)||0)-r.sum)>.02;
+ f.innerHTML=`<div class="h"><h2>Predio ${r.p}</h2><span>${E(r.dir)}</span><br><span class="tag">${E(r.base)} · ${E(r.tipo)}</span></div><div class="b">
+ ${fij?`<div><h3>Comparación con el predio fijado</h3><div class="scroll"><table>${cab(['Dato','Fijado: '+fij.p,'Este: '+r.p])}${campos.map(([t,g])=>{const a=g(fij),b=g(r);return`<tr><td>${t}</td><td class="w ${a!==b?'df':''}">${E(a===''?'Sin dato':a)}</td><td class="w ${a!==b?'df':''}">${E(b===''?'Sin dato':b)}</td></tr>`}).join('')}</table></div><p class="s">Resaltado, lo que es distinto.</p></div>`:''}
+ <dl>${d('Titular',r.nom)}${d('Contribuyente',r.c)}${d('DNI / RUC',r.dni)}${d('Domicilio fiscal','Cargando…','dom')}${d('Condominio',r.pc===''?'':r.pc+' %')}${d('Condición de propiedad',r.cp)}${d('Manzana y lote',[r.mz,r.lt].filter(Boolean).join(' - '))}${d('Habilitación',r.hab)}${d('Uso',r.uso)}${d('Área de terreno',m2(r.at)+(Number(r.atc)?' + '+m2(r.atc)+' común':''))}${d('Área construida',m2(r.ac)+(Number(r.acc)?' + '+m2(r.acc)+' común':''))}</dl>
+ ${sm(r)?`<div><h3>Cómo debe ir en SICUN</h3><dl><div><dt>Código de contribuyente</dt><dd><code>${smC(r.c)}</code></dd></div><div><dt>Código predial</dt><dd><code>${smP(r.p)}</code></dd></div></dl></div>`:''}
+ <div><h3>Construcciones: ${l.length?plural(r.pis,'nivel','niveles')+', '+m2(r.ac)+' según Rentas':'no tiene registradas'}</h3>${l.length?`<div class="scroll"><table>${cab(['Nivel','Año','Material','Estado','Clasificación','Muros','Techos','Puertas','Área m²','Común m²'])}${l.map(x=>`<tr>${x.map((v,i)=>`<td class="${i===1||i>7?'n':''}">${E(v)}</td>`).join('')}</tr>`).join('')}</table></div>`:''}${noc?`<p class="o">En esta base, Predios dice ${m2(r.ac)} y la suma de Construcciones da ${m2(r.sum)}. Se muestran los dos como están en Rentas.</p>`:''}</div>
+ ${r.all.length>1?`<div><h3>El mismo predio en cada base</h3><div class="scroll"><table>${cab(['Base','Tipo','Contribuyente','Titular','Niveles','Área m²'])}${r.all.map(x=>`<tr class="${x===r||llave(x)===llave(r)?'act':''}"><td>${E(x.base)}</td><td>${E(x.tipo)}</td><td>${x.c}</td><td>${E(x.nom)}</td><td class="n">${x.pis}</td><td class="n">${E(x.ac)}</td></tr>`).join('')}</table></div>${dif.map(t=>`<p class="o">${E(t)}</p>`).join('')}</div>`:''}
+ <div><h3>Sustento para pegar</h3><blockquote id="sus">${E(sustento(r))}</blockquote><div class="ac"><button id="csus">Copiar sustento</button><button id="fija">${st.cmp?(fij?'Quitar comparación':'Predio fijado: elige otra fila o quítalo'):'Fijar para comparar'}</button></div></div></div>`;
+ contrib(r.c).then(c=>{if(fk!==key)return;const i=c&&c.i.find(x=>x[0]===r.b);$('dom').textContent=i&&i[3]||'Sin dato'}).catch(()=>{if(fk===key)$('dom').textContent='No se pudo consultar'});
+ $('csus').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(sustento(r));b.textContent='Copiado'}catch{getSelection().selectAllChildren($('sus'));b.textContent='Usa Ctrl + C'}setTimeout(()=>{b.textContent='Copiar sustento'},2000)};
+ $('fija').onclick=()=>{st.cmp=st.cmp?null:r;ficha(r)}}
+const g1=grid($('g1'),[{t:'Base',k:'base',w:26},{t:'Tipo',k:'tipo',w:10},{t:'Coincide por',k:'por',w:18},{t:'Predio',k:'p',find:'p'},{t:'Contribuyente',k:'c',find:'c'},{t:'Titular',k:'nom',w:36},{t:'DNI / RUC',k:'dni'},{t:'%',k:'pc',w:6},{t:'Mz',k:'mz',w:6},{t:'Lote',k:'lt',w:6},{t:'Dirección',k:'dir',w:60},{t:'Uso',k:'uso',w:22},{t:'Niveles',k:'pis',w:8},{t:'Área const. m²',k:'ac'}],'rentas-busqueda',go,ficha);
+
+// ====== Buscar ======
+const VB={COMAS:[['','Todas',[0,1,2]],['v','Solo vigente',[0]],['a','Solo anteriores',[1,2]]],INDEPENDENCIA:[['','Las dos',[3,4]],['i','Solo Independencia',[3]],['s','Solo San Martín',[4]]]};
+let turno=0,ult=null;
+const falla=e=>{console.warn('rentas',e);return e&&e.code==='permission-denied'?'Tu cuenta no tiene permiso para esta base. Pide al administrador que la habilite.':'No se pudo consultar. Revisa tu internet e intenta de nuevo.'};
+async function consulta(){
+ const q=st.q.trim(),n=num(q),m=st.modo,o=st.dist==='COMAS'?null:ori(q),mz=lote(st.mz),lt=lote(st.lt),v=x=>m==='todo'||m===x,tk=claves(q),D={q,n,o,m,nota:[],rows:[],con:null,total:0,todo:0};
+ if(!q&&!mz){if(lt)D.nota.push('Escribe también la manzana.');return D}
+ if(q&&n===null&&!tk.some(t=>t.length>2||/^\d+$/.test(t))){D.nota.push('Escribe al menos 3 letras. Palabras como "Av." o "Jr." no se cuentan.');return D}
+ const cand=new Set(),dePers=new Set();
+ if(q&&n!==null){
+  if(v('p')&&(await predio(n)).length)cand.add(n);
+  D.con=await contrib(n);if(v('c')&&D.con)D.con.p.forEach(x=>cand.add(x[1]));
+  if(v('n')&&o===null&&String(n).length>3){const k=String(n),s=k.slice(-2);if(META[st.dist].ix.i.includes(s)){const T=await trozo('i-'+s);if(T[k])abre(T[k]).forEach(c=>dePers.add(c))}}
+  if(m==='d')(await cruce('d',tk)).forEach(p=>cand.add(p))}
+ else if(q){
+  if(v('n'))(await cruce('n',tk)).forEach(c=>dePers.add(c));
+  if(v('d'))(await cruce('d',tk)).forEach(p=>cand.add(p));
+  if(v('n')&&!dePers.size&&/[A-Z]\d|\d[A-Z]/.test(nz(q))){const k=nz(q).replace(/[^A-Z0-9]/g,'').replace(/^0+/,''),s=k.slice(-2);if(META[st.dist].ix.i.includes(s)){const T=await trozo('i-'+s);if(T[k])abre(T[k]).forEach(c=>dePers.add(c))}}}
+ const pers=[...dePers].sort((a,b)=>a-b),tope=pers.slice(0,st.lim),sinP=[];
+ (await porTandas(tope,contrib)).forEach((c,i)=>{if(!c)return;if(!c.p.length)sinP.push([tope[i],c]);c.p.forEach(x=>cand.add(x[1]))});
+ if(pers.length>st.lim)D.nota.push(`Hay ${plural(pers.length,'persona','personas')} con ese nombre; se revisan las primeras ${st.lim}. Escribe otro apellido o nombre para afinar.`);
+ if(sinP.length)D.nota.push(`Sin predios registrados: ${sinP.slice(0,8).map(([c,x])=>`${x.i[0]?x.i[0][1]:''} (${c})`).join('; ')}${sinP.length>8?` y ${sinP.length-8} más`:''}.`);
+ let L=[...cand];
+ if(mz){const S=await porLote(mz,lt);L=q?L.filter(p=>S.has(p)):[...S]}
+ L.sort((a,b)=>(b===n)-(a===n)||a-b);D.total=L.length;
+ const hay=(t,ks)=>{const w=pal(t);return ks.length>0&&ks.every(k=>w.some(x=>k.length>1?x.startsWith(k):x===k))},esDni=r=>{const x=nz(r.dni).replace(/[^A-Z0-9]/g,'').replace(/^0+/,'');return x!==''&&x===nz(q).replace(/[^A-Z0-9]/g,'').replace(/^0+/,'')};
+ const por=r=>{const a=[];if(q){if(n!==null){if(v('p')&&r.p===n)a.push('Predio');if(v('c')&&r.c===n)a.push('Contribuyente');if(v('n')&&o===null&&esDni(r))a.push('Documento');if(m==='d'&&hay(r.dir+' '+r.hab,tk))a.push('Dirección')}else{if(v('n')&&hay(r.nom,tk))a.push('Nombre');if(v('n')&&esDni(r))a.push('Documento');if(v('d')&&hay(r.dir+' '+r.hab,tk))a.push('Dirección')}if(!a.length)return''}
+  if(mz||lt){if((mz&&lote(r.mz)!==mz)||(lt&&lote(r.lt)!==lt))return'';a.push('Manzana y lote')}return a.join(', ')};
+ for(const all of await porTandas(L.slice(0,st.lim),predio))for(const r of all){const x=por(r);if(x&&(o===null||r.b===o)){r.por=x;D.rows.push(r)}}
+ D.rows.sort((a,b)=>(b.p===n)-(a.p===n)||a.p-b.p||a.b-b.b);
+ if(n!==null){D.P=(await predio(n)).filter(r=>o===null||r.b===o);D.Pt=await predio(n)}
+ return D}
+async function buscar(){
+ const t=++turno;if(!META[st.dist]){pinta({q:'',n:null,o:null,m:st.modo,rows:[],nota:[st.dist==='COMAS'?'Las bases de Comas todavía no están cargadas.':'Las bases de Independencia y San Martín todavía no están cargadas.'],total:0,con:null});return}
+ $('carga').textContent=st.q.trim()||st.mz?'Buscando…':'';
+ try{const D=await consulta();if(t!==turno)return;ult=D;pinta(D)}catch(e){if(t!==turno)return;ult=null;g1.set([]);$('pre').innerHTML='';$('dos').hidden=true;$('msg').innerHTML=`<p class="o">${E(falla(e))}</p>`}
+ if(t===turno)$('carga').textContent=''}
+const enC=(D,b)=>!!D.con&&D.con.i.some(x=>x[0]===b);
+function pinta(D){
+ const{n,o,m}=D,opc=VB[st.dist],sel=(opc.find(x=>x[0]===st.bas[st.dist])||opc[0])[2],todo=D.rows,res=todo.filter(r=>sel.includes(r.b));let vis=res;
+ const vacio=!D.q&&!lote(st.mz);
+ $('bas').innerHTML='<span class="s">Ver bases:</span>'+opc.map(([k,t,l])=>`<button data-k="${k}" aria-pressed="${st.bas[st.dist]===k}">${t}${vacio?'':` (${todo.filter(r=>l.includes(r.b)).length})`}</button>`).join('');
+ const cp=res.filter(r=>/Predio/.test(r.por)),cc=res.filter(r=>/Contribuyente/.test(r.por)),amb=n!==null&&m==='todo'&&cp.length>0&&cc.length>0;
+ if(!amb)st.ver='';if(st.ver)vis=st.ver==='p'?cp:cc;g1.set(vis,vacio?'Escribe arriba un código, nombre, documento o dirección.':'');
+ $('dos').hidden=!amb;if(amb)$('dos').innerHTML='<span class="s">Ver:</span>'+[['','Los dos',res.length],['p','Como predio',cp.length],['c','Como contribuyente',cc.length]].map(([k,t,x])=>`<button data-v="${k}" aria-pressed="${st.ver===k}">${t} (${x})</button>`).join('');
+ const P=D.P||[],nomC=D.con&&D.con.i[0]?D.con.i[0][1]:'';
+ $('pre').innerHTML=ids().map(b=>{const[t,,k]=B[b],fuera=o!==null&&o!==b,p=!fuera&&P.some(r=>r.b===b),c=!fuera&&n!==null&&enC(D,b),h=todo.filter(r=>r.b===b).length,oc=!sel.includes(b);
+  const x=vacio?'Lista para buscar':fuera?'No se busca: el código lleva '+(o===4?'SM':'IN'):p&&c?'Predio y contribuyente':p?'Está como predio':c?'Está como contribuyente':h?plural(h,'coincidencia','coincidencias'):'No está';return`<div class="${!oc&&(p||c||h)?'si':''}"><b>${E(t)}</b><span>${x}${oc&&(p||c||h)?', oculta':''}</span><span class="tag">${k}</span></div>`}).join('');
+ const M=[...D.nota];
+ if(!res.length&&todo.length)M.push(`Aquí no hay resultados, pero hay ${todo.length} en las otras bases. Elige ${opc[0][1]} para verlos.`);
+ if(amb)M.push(`${n} es dos cosas: el predio de ${cp[0].nom||'(sin nombre)'} y el código de contribuyente de ${nomC}.`);
+ if(n!==null){const bs=ids().filter(b=>o===null||b===o),alg=bs.some(b=>enC(D,b));
+  if(m!=='c'&&!P.length&&alg)M.push(`${n} no existe como predio: es un código de contribuyente (${nomC}).`);
+  if(st.dist==='COMAS'&&P.length){const z=P.filter(r=>r.b===0),v=P.filter(r=>r.b!==0);
+   if(!z.length)M.push(`No está en la vigente; está en ${[...new Set(P.map(r=>r.base))].join(' y ')}. Puede servir de sustento. Para ver el código actual, busca el contribuyente ${P[0].c}.`);
+   else{const a=v.find(r=>!z.some(x=>x.c===r.c));if(a)M.push(`Cambió de contribuyente: en ${a.base} era ${a.c} (${a.nom}); en la vigente es ${z.map(x=>`${x.c} (${x.nom})`).join(', ')}.`)}}
+  if(st.dist!=='COMAS'){const s=D.q.replace(/\s/g,'');
+   if(P.some(r=>r.b===4)&&!P.some(r=>r.b===3)&&s!==smP(n))M.push(`Es de San Martín${o===4?', pero el formato no es el correcto':' y le falta el SM'}. En SICUN debe ir: ${smP(n)}`);
+   else if(!P.length&&enC(D,4)&&!enC(D,3)&&s!==smC(n))M.push(`El contribuyente es de San Martín${o===4?', pero el formato no es el correcto':' y le falta el SM'}. En SICUN debe ir: ${smC(n)}`);
+   if(o===4&&!P.length&&!enC(D,4)&&((D.Pt||[]).some(r=>r.b===3)||enC(D,3)))M.push(`Lleva SM, pero ${n} es de Independencia: le sobra el SM.`)}
+  if(!P.length&&!alg&&!todo.length&&!M.length)M.push(`${n} no está en ${o===4?'San Martín':o===3?'Independencia':st.dist==='COMAS'?'ninguna base de Comas':'Independencia ni en San Martín'}.`)}
+ $('msg').innerHTML=M.map(t=>`<p class="o">${E(t)}</p>`).join('')+(D.total>st.lim?`<p>Hay ${plural(D.total,'predio','predios')}; se muestran los primeros ${st.lim}. <button id="mas">Mostrar 100 más</button></p>`:'');
+ if($('mas'))$('mas').onclick=()=>{st.lim+=100;buscar()}}
+
+// ====== Lista ======
+const LMAX=1000,cls=v=>/^(COINCIDE|SÍ|EXISTE|SAN MARTÍN: (COINCIDE|EXISTE))/.test(v)?'ok':/OTRO|NO EXISTE|SOLO|VÁLIDO|CORREGIR/.test(v)?'wa':v==='NO'?'no':'';
+const lcol=D=>[{t:'Predio',k:'p',find:'p'},{t:'Contribuyente',k:'c',w:18},{t:'Resultado',k:'res',cls,w:34},...B.map(([t,d],i)=>({t,k:'b'+i,cls,w:24,d})).filter(c=>c.d===D),{t:'Base usada',k:'bu',w:26},{t:'Titular en Rentas',k:'tit',find:'c'},{t:'Nombre',k:'nom',w:36},{t:'Dirección',k:'dir',w:60},{t:'Aviso',k:'av',w:44}];
+const gl={COMAS:grid($('g2'),lcol('COMAS'),'rentas-lista-comas',(q,m)=>go(q,m)),INDEPENDENCIA:grid($('g3'),lcol('INDEPENDENCIA'),'rentas-lista-independencia',(q,m)=>go(q,m))};
+async function lista(){
+ const G=gl[st.dist],L=$('lst').value.split(/\r?\n/).filter(l=>l.trim()),b=$('rev');
+ if(!META[st.dist]){$('lh').textContent='Esa base todavía no está cargada.';return}
+ if(L.length>LMAX){$('lh').textContent=`Son ${L.length} filas. Pega hasta ${LMAX} por vez.`;return}
+ b.disabled=true;let k=0;
+ try{const R=await porTandas(L,async(l,j)=>{
+   const[x,...y]=l.split('\t'),n=num(x),rc=y.join(',').split(/[,;\/\s]+/).filter(Boolean),cs=rc.map(num),D=st.dist!=='COMAS',op=D?ori(x):null,o={i:j,p:D&&op!==null?x.trim():n??x.trim(),c:D?rc.map((t,i)=>ori(t)!==null?t:cs[i]).join(', '):cs.join(', ')},P=n===null?[]:await predio(n);let u=null;
+   for(const i of ids()){const h=op!==null&&op!==i?[]:P.filter(r=>r.b===i),ig=h.find(r=>cs.some((c,k)=>c===r.c&&(!D||ori(rc[k])===null||ori(rc[k])===i)));o['b'+i]=!h.length?'NO':!cs.length?'SÍ':ig?'COINCIDE':'OTRO TITULAR';if(h.length&&!u)u=ig||h[0]}
+   o.res=n===null?'CÓDIGO NO VÁLIDO':!u?'NO EXISTE':(u.b===1||u.b===2?'SOLO BASE ANTERIOR: ':u.b===4?(x.trim()===smP(n)&&rc.every((t,i)=>t===smC(cs[i]))?'SAN MARTÍN: ':'SAN MARTÍN, CORREGIR SM: '):'')+(cs.length?o['b'+u.b]:'EXISTE');
+   if(u){o.bu=u.base;o.tit=u.c;o.nom=u.nom;o.dir=u.dir;if(/CORREGIR SM/.test(o.res))o.av='Debe ir: P: '+smP(n)+' C: '+(cs.length?cs:[u.c]).map(smC).join(', ')}
+   else if(n!==null){const c=await contrib(n);if(c&&c.i.length)o.av='Es código de contribuyente en '+B[c.i[0][0]][0]}
+   if(++k%25===0)$('lh').textContent=`Revisando ${k} de ${L.length}…`;return o});
+  G.set(R);$('lh').textContent=`${plural(L.length,'fila revisada','filas revisadas')}.`}catch(e){$('lh').textContent=falla(e)}
+ b.disabled=false}
+
+// ====== Controles ======
+$('bas').onclick=e=>{const k=e.target.dataset.k;if(k!==undefined){st.bas[st.dist]=k;guardar('rentas-bas',st.bas);if(ult)pinta(ult);else buscar()}};
+$('dos').onclick=e=>{const v=e.target.dataset.v;if(v!==undefined){st.ver=v;pinta(ult)}};
+const oscuro=matchMedia('(prefers-color-scheme:dark)'),tema=t=>{if(t){document.documentElement.dataset.t=t;guardar('rentas-tema',t)}const o=(document.documentElement.dataset.t||(oscuro.matches?'dark':'light'))==='dark';$('t-light').setAttribute('aria-pressed',!o);$('t-dark').setAttribute('aria-pressed',o)};
+$('t-light').onclick=()=>tema('light');$('t-dark').onclick=()=>tema('dark');oscuro.addEventListener('change',()=>tema());tema(leer('rentas-tema',''));
+for(const d of['COMAS','INDEPENDENCIA'])$('d-'+d).onclick=()=>{if(d===st.dist)return;st.dist=d;st.q=st.mz=st.lt=st.ver='';st.cmp=null;st.lim=60;ult=null;sync();buscar()};
+function show(v){st.v=v;for(const k of['buscar','lista','admin']){$('v-'+k).hidden=k!==v;$('tb-'+k).setAttribute('aria-selected',k===v)}}
+function sync(){$('q').value=st.q;$('fmz').value=st.mz;$('flt').value=st.lt;$('modo').value=st.modo;for(const d of['COMAS','INDEPENDENCIA'])$('d-'+d).setAttribute('aria-pressed',d===st.dist);$('g2').hidden=st.dist!=='COMAS';$('g3').hidden=st.dist==='COMAS'}
+for(const k of['buscar','lista','admin'])$('tb-'+k).onclick=()=>show(k);
+let esp;const pronto=()=>{st.q=$('q').value;st.mz=$('fmz').value;st.lt=$('flt').value;st.modo=$('modo').value;st.ver='';st.lim=60;clearTimeout(esp);esp=setTimeout(buscar,600)};
+for(const i of['q','fmz','flt'])$(i).oninput=pronto;$('modo').onchange=pronto;
+$('fbus').onsubmit=e=>{e.preventDefault();pronto();clearTimeout(esp);buscar()};
+$('limpia').onclick=()=>{clearTimeout(esp);go('');$('q').focus()};
+$('rev').onclick=lista;
+$('lst').onkeydown=e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();const t=e.target;t.setRangeText('\t',t.selectionStart,t.selectionEnd,'end')}};
+
+// ====== Administrar (solo administradores; las reglas de Firestore lo exigen) ======
+let soyAdmin=false;
+const EMAIL=u=>{u=u.trim().toLowerCase();return u.includes('@')?u:u+MAIL};
+async function accesos(){
+ const s=await getDocs(collection(db,'rentasAcceso')),l=s.docs.map(d=>[d.id,d.data()]).sort((a,b)=>a[0].localeCompare(b[0]));
+ $('acc').innerHTML=l.length?l.map(([i,d])=>`<li><span>${E(i.replace(MAIL,''))}</span><button data-q="${E(i)}">Quitar acceso</button></li>`).join(''):'<li>Todavía no hay técnicos con acceso. Los administradores entran siempre.</li>'}
+$('facc').onsubmit=async e=>{e.preventDefault();const l=$('uacc').value.split(/[\s,;]+/).filter(Boolean).map(EMAIL);if(!l.length)return;try{for(const m of l)await setDoc(doc(db,'rentasAcceso',m),{activo:true,at:serverTimestamp()});$('uacc').value='';$('eacc').textContent='Acceso agregado.';await accesos()}catch(x){$('eacc').textContent=falla(x)}};
+$('acc').onclick=async e=>{const q=e.target.dataset.q;if(!q)return;try{await deleteDoc(doc(db,'rentasAcceso',q));await accesos()}catch(x){$('eacc').textContent=falla(x)}};
+// ¿Alguien sin sesión puede leer? Si responde 200, las reglas están abiertas y no se sube nada.
+async function cerrada(){
+ const ref=doc(db,'rentasDatos','_prueba');await setDoc(ref,{ok:true});
+ try{const r=await fetch(`https://firestore.googleapis.com/v1/projects/${fCfg.projectId}/databases/(default)/documents/rentasDatos/_prueba?key=${fCfg.apiKey}`);return r.status===401||r.status===403}finally{await deleteDoc(ref).catch(()=>{})}}
+$('sube').onclick=async()=>{
+ const f=$('arch').files[0],P=t=>{$('esub').textContent=t},b=$('sube');if(!f){P('Elige primero el archivo .vcr.');return}
+ b.disabled=true;
+ try{const u=new Uint8Array(await f.arrayBuffer());if(String.fromCharCode(...u.slice(0,4))!=='VCR1')throw{msg:'Ese archivo no es de bases de Rentas (.vcr).'};
+  const n=new DataView(u.buffer).getUint32(4,true),H=JSON.parse(new TextDecoder().decode(u.slice(8,8+n))),M=H.meta,ini=8+n;
+  if(!(M.dist in META))throw{msg:'Distrito no reconocido en el archivo.'};
+  P('Comprobando que nadie sin sesión pueda leer…');if(!await cerrada())throw{msg:'ALTO: las reglas de Firestore permiten leer sin iniciar sesión, o no se pudo comprobar. No se subió nada. Revisa las reglas.'};
+  const ant=META[M.dist],marca='rentas-sube-'+M.dist+M.version,ya=ant&&ant.version===M.version?0:leer(marca,0);let hechos=ya;
+  const cola=H.docs.slice(ya);
+  for(let i=0;i<cola.length;i+=40){const T=cola.slice(i,i+40);await porTandas(T,async([id,o,l])=>{for(let k=0;;k++)try{await setDoc(doc(db,'rentasDatos',M.dist,'v'+M.version,id),{z:Bytes.fromUint8Array(u.slice(ini+o,ini+o+l))});return}catch(e){if(k>2||e.code==='permission-denied')throw e;await new Promise(r=>setTimeout(r,1500*(k+1)))}},10);
+   hechos+=T.length;guardar(marca,hechos);P(`Subiendo ${M.dist}: ${hechos} de ${H.docs.length}. No cierres esta página.`)}
+  await setDoc(doc(db,'rentasDatos',M.dist),{meta:JSON.stringify(M),at:serverTimestamp()});guardar(marca,0);META[M.dist]=M;trozos.clear();
+  P(`Listo: ${M.dist}, ${plural(M.np[0],'predio','predios')} en la vigente. Ya se puede buscar.`);
+  if(ant&&ant.version!==M.version){P('Listo. Borrando la versión anterior…');const v=[...ant.lp.map((_,i)=>'p'+i),...ant.lc.map((_,i)=>'c'+i),...Object.entries(ant.ix).flatMap(([k,l])=>l.map(x=>k+'-'+x))];await porTandas(v,i=>deleteDoc(doc(db,'rentasDatos',M.dist,'v'+ant.version,i)).catch(()=>{}),10);P('Listo. Versión anterior borrada.')}
+  if(st.dist===M.dist)buscar()}
+ catch(e){P(e.msg||(e.code==='permission-denied'?'Firestore no permitió guardar: faltan las reglas o tu cuenta no es administradora.':e.code==='resource-exhausted'?'Se llegó al límite gratuito de hoy. Mañana elige el mismo archivo y sigue donde quedó.':'Se cortó la subida. Elige el mismo archivo y vuelve a intentar: sigue donde quedó.'));console.warn(e)}
+ b.disabled=false};
+
+// ====== Sesión ======
+const pantalla=i=>{for(const k of['scrLogin','scrDenegado','scrApp'])$(k).hidden=k!==i};
+$('loginForm').onsubmit=async e=>{e.preventDefault();const u=$('loginUser').value.trim(),p=$('loginPass').value,er=$('loginError');er.textContent='';if(!u||!p){er.textContent='Completa usuario y contraseña.';return}
+ $('loginBtn').disabled=true;try{await signInWithEmailAndPassword(auth,EMAIL(u),p);$('loginPass').value=''}catch(x){const c=x&&x.code||'';er.textContent=c==='auth/network-request-failed'?'Sin conexión. Revisa tu internet e intenta de nuevo.':c==='auth/too-many-requests'?'Demasiados intentos. Espera unos minutos.':'Usuario o contraseña incorrectos.'}$('loginBtn').disabled=false};
+let dentro=false;const salir=()=>signOut(auth).catch(()=>{});$('salir').onclick=$('denSalir').onclick=salir;
+onAuthStateChanged(auth,async u=>{
+ if(!u||u.isAnonymous){if(dentro){location.reload();return}pantalla('scrLogin');$('loginUser').focus();return} // al salir se recarga: no queda ningún dato en la página
+ dentro=true;
+ try{const s=await getDoc(doc(db,'usuarios',u.uid));soyAdmin=s.exists()&&s.data().role==='admin'}catch{soyAdmin=false}
+ try{for(const d of['COMAS','INDEPENDENCIA']){const s=await getDoc(doc(db,'rentasDatos',d));META[d]=s.exists()?JSON.parse(s.data().meta):null}}
+ catch(e){if(e&&e.code==='permission-denied'&&!soyAdmin){pantalla('scrDenegado');return}if(!soyAdmin){pantalla('scrLogin');$('loginError').textContent=falla(e);return}}
+ $('quien').textContent=(u.email||'').replace(MAIL,'');$('tb-admin').hidden=!soyAdmin;pantalla('scrApp');sync();show(soyAdmin&&!META.COMAS?'admin':'buscar');buscar();if(soyAdmin)accesos().catch(x=>{$('eacc').textContent=falla(x)})});
+
+</script></body></html>
