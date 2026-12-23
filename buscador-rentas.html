@@ -1,102 +1,137 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es" data-vctheme="vclight"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Buscador de Rentas · ValidaCatastral</title>
 <!-- ValidaCatastral ©diegocampos · Uso interno. Este archivo es público y NO contiene datos: las bases están en Firestore y solo las lee quien inicia sesión y tiene acceso. -->
-<script>try{const t=JSON.parse(localStorage.getItem('rentas-tema'));if(t)document.documentElement.dataset.t=t}catch(e){}</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap">
+<script>try{const t=JSON.parse(localStorage.getItem('rentas-vctema'));if(t)document.documentElement.dataset.vctheme=t}catch(e){}</script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#262624);--ink:light-dark(#1f1e1d,#f0eee6);--mut:light-dark(#66635b,#b5b0a4);--line:light-dark(#dedbd0,#47453f);--field:light-dark(#f3ddd1,#43322a);--head:light-dark(#f0eee6,#31302d);--sel:light-dark(#f8e6dc,#55392d);--acc:light-dark(#a84a27,#e9a185);--ok:light-dark(#22633f,#85cfa2);--warn:light-dark(#a11f2b,#f3a5a5);--box:light-dark(#fff,#1f1e1d)}
-:root[data-t=light]{color-scheme:light}:root[data-t=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1{font:700 clamp(28px,4vw,38px)/1.05 "Space Grotesk",Inter,sans-serif;margin:0}
-.w{padding-inline:max(16px,3vw)}
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Lora:wght@500;600&display=swap');
+
+/* ===== TEMA NEON (base de respaldo; el defecto es CÁLIDO) ===== */
+:root{
+  --bg-void:#07090d;--bg-deep:#0c1015;--bg-panel:#10151c;--bg-card:#151b23;--bg-hover:#1b232d;
+  --border:#23303f;--border-soft:#1a2430;
+  --accent:#3fc6ee;--accent-2:#2f9fd0;--purple:#a78bfa;--green:#3fd99a;--amber:#e8b14a;--red:#e87070;
+  --text-prime:#dce4ec;--text-mute:#9fb3c4;--text-dim:#5c7186;
+  --font-mono:'Share Tech Mono',ui-monospace,monospace;--font-head:'Rajdhani',sans-serif;--font-body:'Inter',system-ui,sans-serif;
+  --accent-wash:rgba(63,198,238,.10);--red-wash:rgba(232,112,112,.10);--purple-wash:rgba(167,139,250,.08);
+  --glow:0 0 18px rgba(63,198,238,.15);--radius:10px;
+}
+/* ===== TEMA 2 · OSCURO VC (sobrio) ===== */
+html[data-vctheme="vcdark"]{
+  --bg-void:#0b0b0c;--bg-deep:#111113;--bg-panel:#151517;--bg-card:#1b1b1e;--bg-hover:#222226;
+  --border:#2a2a2e;--border-soft:#232327;
+  --accent:#5dcaa5;--accent-2:#3fae89;--purple:#a79bef;--green:#5dcaa5;--amber:#e2b35c;--red:#e07b7b;
+  --text-prime:#ededee;--text-mute:#a6a6ac;--text-dim:#6e6e74;
+  --font-mono:'IBM Plex Mono',ui-monospace,monospace;--font-head:'Inter',system-ui,sans-serif;--font-body:'Inter',system-ui,sans-serif;
+  --accent-wash:rgba(93,202,165,.10);--red-wash:rgba(224,123,123,.10);--purple-wash:rgba(167,155,239,.08);
+  --glow:none;
+}
+/* ===== TEMA 3 · CLARO ===== */
+html[data-vctheme="vclight"]{
+  --bg-void:#fafafa;--bg-deep:#f1f1f2;--bg-panel:#ffffff;--bg-card:#f5f5f6;--bg-hover:#ececee;
+  --border:#e3e3e6;--border-soft:#ebebee;
+  --accent:#0f6e56;--accent-2:#128a68;--purple:#5f51c9;--green:#0f6e56;--amber:#925f0e;--red:#b54a4a;
+  --text-prime:#19191b;--text-mute:#56565d;--text-dim:#9a9aa0;
+  --font-mono:'IBM Plex Mono',ui-monospace,monospace;--font-head:'Inter',system-ui,sans-serif;--font-body:'Inter',system-ui,sans-serif;
+  --accent-wash:rgba(15,110,86,.08);--red-wash:rgba(181,74,74,.08);--purple-wash:rgba(95,81,201,.07);
+  --glow:none;
+}
+
+/* ===== TEMA 4 · CÁLIDO (editorial oscuro, serif) ===== */
+html[data-vctheme="vcwarm"]{
+  --bg-void:#1a1918;--bg-deep:#21201e;--bg-panel:#262624;--bg-card:#2c2b28;--bg-hover:#34322e;
+  --border:#3a3833;--border-soft:#31302b;
+  --accent:#d97757;--accent-2:#c15f3c;--purple:#a996e0;--green:#6fbf8f;--amber:#d9a441;--red:#e05d5d;
+  --text-prime:#f0eee6;--text-mute:#b8b3a7;--text-dim:#7d786d;
+  --font-mono:'IBM Plex Mono',ui-monospace,monospace;--font-head:'Lora',Georgia,serif;--font-body:'Inter',system-ui,sans-serif;
+  --accent-wash:rgba(217,119,87,.10);--red-wash:rgba(224,93,93,.10);--purple-wash:rgba(169,150,224,.08);
+  --glow:none;--radius:16px;
+}
+html[data-vctheme="vcwarm"] .btn{text-transform:none;letter-spacing:.2px;font-weight:600;}
+html[data-vctheme="vcwarm"] .brand .nm{letter-spacing:1px;}
+
+
+:root{--h1:#6b5b12;--h2:#2d5c39;--h3:#24506e;--h4:#74303f}
+html[data-vctheme="vclight"]{--h1:#fff2a8;--h2:#c9ecc9;--h3:#c5e2f7;--h4:#f9c9d4;--text-dim:#6f6f77}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg-void);color:var(--text-prime);font:14px/1.5 var(--font-body);-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:clip}
+[hidden]{display:none!important}
 button,input,select,textarea{font:inherit;color:inherit}
-button,select,.q input{min-height:44px;border:1.5px solid var(--ink);background:var(--box);border-radius:6px;padding:0 14px}
-button{cursor:pointer;font-weight:500}button:hover{background:var(--sel)}
-:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
-.scroll{overflow-x:auto}[hidden]{display:none!important}
-small,.s{font-size:14px;color:var(--mut)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-header{background:var(--field);padding-block:22px 0}
-.t{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between}
-.t small{color:var(--ink)}
-.fila{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px}.ds{display:flex;flex-wrap:wrap;margin-top:16px}.ds button{border-radius:0;background:transparent}.ds button:first-child{border-radius:6px 0 0 6px;border-inline-end:0}.ds button:last-child{border-radius:0 6px 6px 0}.ds button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-nav{display:flex;gap:4px;margin-top:18px}
-nav button{border:0;background:transparent;border-radius:6px 6px 0 0;padding:0 18px}
-nav button[aria-selected=true]{background:var(--bg);font-weight:600}
-main{padding-block:20px 40px}
-.q{display:grid;grid-template-columns:minmax(0,1fr) 84px 84px auto auto auto;gap:8px}
-.q input{font-size:20px;font-weight:600;width:100%}.q .ml{font-size:16px;padding:0 10px}
-.ex{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px;align-items:center}
-.ex button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.ex button{min-height:36px;border-color:var(--line);font-size:14px;padding:0 11px}
-.pre{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.pre div{padding:10px 12px;border-inline-end:1px solid var(--line);font-size:14px}
-.pre div:last-child{border:0}.pre b{display:block;font-size:14px}.tag{display:inline-block;font-size:13px;font-weight:600;border:1px solid currentColor;border-radius:4px;padding:0 6px;margin-top:4px}.pre .tag{display:inline-block}.pre div:not(.si){color:var(--mut)}.pre .si{background:var(--field)}.pre span{display:block}
-#msg{margin:12px 0;font-weight:500}#msg p{margin:4px 0}#msg .o{color:var(--warn)}
-@media(max-width:700px){.q{grid-template-columns:1fr 1fr}#q{grid-column:1/-1}.pre{grid-auto-flow:row}.pre div{border-inline-end:0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;padding:7px 12px}}
-#fi{margin-top:22px;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden}
-#fi .h{background:var(--field);padding:14px 16px}#fi h2{font:700 22px/1.2 "Space Grotesk",Inter,sans-serif;margin:0}#fi h3{font-size:16px;margin:0 0 8px}
-#fi .b{padding:16px;display:grid;gap:22px}
-dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 20px;margin:0}dt{font-size:14px;color:var(--mut)}dd{margin:0;font-weight:500}
-#fi table{border:1px solid var(--line);border-width:1px 0 0 1px}#fi th{padding:8px 9px}#fi td{cursor:auto;user-select:text;-webkit-user-select:text}
-#fi .n{text-align:end}#fi tr.rep td{color:var(--warn)}#fi tr.act td{background:var(--sel)}#fi p{margin:8px 0 0}
-#fi .o{color:var(--warn);font-weight:500}#fi .ac{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#fi .ac button{font-size:15px}
-#fi blockquote{margin:0;padding:12px 14px;background:var(--head);border-radius:6px}#fi td.df{background:var(--sel);font-weight:600}#fi code{font:600 15px ui-monospace,Consolas,monospace}
-.l2{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px;align-items:start}
-textarea{width:100%;height:230px;border:1.5px solid var(--ink);border-radius:6px;background:var(--box);padding:10px;font-size:16px;tab-size:14}
-.l2 label{display:block;font-weight:600;margin-bottom:4px}.l2 select{width:100%;margin:4px 0 12px}
-@media(max-width:900px){.l2{grid-template-columns:minmax(0,1fr)}textarea{height:150px}}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 8px}.bar .s{margin-inline-end:auto}.bar button{font-size:15px;padding:0 12px}
-.pal{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}.pal button{min-height:36px;font-size:14px;padding:0 11px;border-color:var(--line)}.pal .sw{width:36px;padding:0;border-color:var(--ink)}.pal label{display:flex;gap:6px;align-items:center;font-size:14px;min-height:36px;padding-inline:4px;cursor:pointer}.pal input{width:18px;height:18px;accent-color:var(--acc)}
-:root{--h1:light-dark(#fff2a8,#6b5b12);--h2:light-dark(#c9ecc9,#2d5c39);--h3:light-dark(#c5e2f7,#24506e);--h4:light-dark(#f9c9d4,#74303f)}
-.grid{border:1px solid var(--line);border-radius:6px;max-height:62vh;overflow:auto}
-table{border-collapse:separate;border-spacing:0;font-size:14px;width:100%}
-th,td{border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 9px;text-align:start;white-space:nowrap}
-thead{position:sticky;top:0;z-index:1}th{background:var(--head);padding:0}
-th button,th input{display:block;border-radius:0}
-th button{border:0;background:none;min-height:38px;width:100%;text-align:start;font-weight:600;font-size:14px;padding:0 9px;white-space:nowrap}
-th input{width:100%;min-width:74px;min-height:34px;border:0;border-top:1px solid var(--line);background:var(--box);padding:0 9px;font-size:14px}
-td{cursor:cell;user-select:none;-webkit-user-select:none}td.k{color:var(--acc);font-weight:600}td.on{background:var(--sel);box-shadow:inset 0 0 0 1px var(--acc)}
+button,select{min-height:40px;border:1px solid var(--border);background:var(--bg-panel);border-radius:8px;padding:0 14px;cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+button{font-weight:500;white-space:nowrap}button:hover{border-color:var(--accent);color:var(--accent)}button:disabled{opacity:.45;cursor:wait}
+button.pri{background:var(--accent);border-color:var(--accent);color:var(--bg-void);font-family:var(--font-head);font-weight:600;padding:0 22px}button.pri:hover{background:var(--accent-2);color:var(--bg-void)}
+input:not([type=checkbox]),textarea{border:1px solid var(--border);background:var(--bg-void);border-radius:8px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.s{font-size:13px;color:var(--text-mute)}.o{color:var(--red);font-weight:500}
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 22px;background:var(--bg-deep);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:11px}.brand .mark{width:28px;height:28px;flex:none;color:var(--accent)}.brand .nm{font:700 15px var(--font-head);letter-spacing:2.5px;color:var(--accent);white-space:nowrap}.brand .mod{font:11.5px var(--font-mono);color:var(--text-dim);letter-spacing:1px;white-space:nowrap}
+.tr{display:flex;align-items:center;gap:10px;font:12px var(--font-mono);color:var(--text-mute)}.pill{min-height:30px;border-radius:20px;padding:0 13px;font:11.5px var(--font-mono);letter-spacing:.5px;color:var(--text-mute)}.pill .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:6px}
+.wrap{max-width:1500px;margin:0 auto;padding:20px 24px 50px}
+.fila{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:18px}
+.ds{display:inline-flex;border:1px solid var(--border);border-radius:9px;background:var(--bg-deep);padding:3px;gap:3px}.ds button{border:0;background:transparent;min-height:34px;color:var(--text-mute)}.ds button[aria-pressed=true],.ds button[aria-selected=true]{background:var(--bg-panel);color:var(--accent);font-weight:600;box-shadow:0 0 0 1px var(--border)}
+.lab{font:500 11px var(--font-mono);letter-spacing:2px;text-transform:uppercase;color:var(--text-dim);margin:24px 0 10px;display:flex;align-items:center;gap:12px}.lab::after{content:"";height:1px;flex:1;background:var(--border)}
+.card{background:var(--bg-panel);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--glow)}
+.busca{padding:18px 20px}.busca h1{font:600 20px/1.2 var(--font-head);margin:0 0 12px}
+.q{display:grid;grid-template-columns:minmax(0,1fr) 90px 90px auto auto auto;gap:8px}.q input,.q select,.q button{min-height:46px}.q input{padding:0 14px;width:100%}#q{font:500 17px var(--font-mono)}.q .ml{font-family:var(--font-mono)}
+#carga{min-height:20px;font:12px var(--font-mono);color:var(--accent);margin-top:8px}
+.ex{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ex button{min-height:32px;font-size:13px;padding:0 12px;border-radius:20px}.ex button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg-void)}#dos{margin:10px 0}
+.pre{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);overflow:hidden;margin-top:12px;border-top:2px solid var(--accent)}.pre div{padding:14px 18px;border-inline-end:1px solid var(--border)}.pre div:last-child{border:0}.pre b{display:block;font:500 11.5px var(--font-mono);letter-spacing:1px;text-transform:uppercase;color:var(--text-mute)}.pre div>span{display:block;font-size:16px;font-weight:600;margin-top:4px;color:var(--text-dim)}.pre .si{background:var(--accent-wash)}.pre .si>span{color:var(--accent)}.pre .tag{display:inline-block;margin-top:8px}
+.tag,.pre div>.tag{display:inline-block;font:500 11px var(--font-mono);letter-spacing:.5px;border:1px solid var(--border);border-radius:20px;padding:1px 9px;color:var(--text-mute);background:var(--bg-panel)}
+#msg{margin:12px 0 0}#msg:empty{margin:0}#msg p{margin:0 0 6px;padding:9px 14px;border-radius:8px;border:1px solid var(--border);background:var(--bg-panel)}#msg p.o{border-color:color-mix(in srgb,var(--amber) 45%,transparent);background:color-mix(in srgb,var(--amber) 9%,var(--bg-panel));color:var(--text-prime);font-weight:400}#msg button{min-height:32px;margin-left:8px}
+.hoja{overflow:hidden}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px 0}.bar .s{margin-inline-end:auto;font:12.5px var(--font-mono)}.bar button{min-height:36px;font-size:13px}
+.pal{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 16px 12px;border-bottom:1px solid var(--border)}.pal button{min-height:30px;font-size:12.5px;padding:0 10px}.pal .sw{width:30px;padding:0;border-color:var(--text-dim)}.pal label{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--text-mute);padding-inline:6px;cursor:pointer}.pal input{width:16px;height:16px;accent-color:var(--accent)}
+.grid{max-height:60vh;overflow:auto}
+table{border-collapse:separate;border-spacing:0;font-size:13px;width:100%}th,td{border-inline-end:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft);padding:7px 11px;text-align:start;white-space:nowrap}td{font-variant-numeric:tabular-nums}
+thead{position:sticky;top:0;z-index:2}th{background:var(--bg-card);padding:0;border-bottom:1px solid var(--border)}
+th button,th input{display:block;width:100%;border:0!important;border-radius:0!important}th button{background:none;min-height:34px;text-align:start;font:500 11px var(--font-mono);letter-spacing:.8px;text-transform:uppercase;color:var(--text-mute);padding:0 11px}th input{min-width:70px;min-height:30px;border-top:1px solid var(--border-soft)!important;background:var(--bg-panel)!important;padding:0 11px;font-size:12.5px}
+#v-buscar tbody tr:hover td,#v-lista tbody tr:hover td{background:var(--bg-hover)}
+td{cursor:cell;user-select:none;-webkit-user-select:none}td.k{color:var(--accent);font:600 13px var(--font-mono)}td.on{background:var(--accent-wash)!important;box-shadow:inset 0 0 0 1px var(--accent)}
 td.h1{background:var(--h1)!important}td.h2{background:var(--h2)!important}td.h3{background:var(--h3)!important}td.h4{background:var(--h4)!important}
-td.ok{color:var(--ok);font-weight:600}td.no{color:var(--mut)}td.wa{color:var(--warn);font-weight:600}
-td.v{padding:22px;color:var(--mut);cursor:default}
-#fi td{white-space:nowrap}#fi td.w{white-space:normal;min-width:180px}
-.caja{max-width:400px;margin:10vh auto;padding:28px;border:1.5px solid var(--ink);border-radius:8px;background:var(--box)}.caja label{display:block;font-weight:600;margin:14px 0 4px}.caja input{width:100%;min-height:44px;border:1.5px solid var(--ink);border-radius:6px;background:var(--box);padding:0 12px;font-size:16px}.caja button{width:100%;margin-top:18px}
-.o{color:var(--warn);font-weight:500}.quien{display:flex;gap:10px;align-items:center;font-size:14px}.quien button{min-height:36px;font-size:14px}
-.adm{display:grid;gap:28px;max-width:720px}.adm h2{font-size:20px;margin:0 0 6px}.adm ul{list-style:none;padding:0;margin:12px 0}.adm li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.adm li button{min-height:36px;font-size:14px}.fl{display:flex;flex-wrap:wrap;gap:8px}.fl input{flex:1 1 220px;min-height:44px;border:1.5px solid var(--ink);border-radius:6px;background:var(--box);padding:8px 12px;font-size:16px}
-code{overflow-wrap:anywhere;font-size:15px}#carga{min-height:22px;font-size:14px;color:var(--mut);margin-top:8px}button:disabled{opacity:.5;cursor:wait}
+td.ok{color:var(--green);font-weight:600}td.no{color:var(--text-dim)}td.wa{color:var(--red);font-weight:600}td.v{padding:34px;text-align:center;color:var(--text-mute);cursor:default}
+#fi{margin-top:18px;overflow:hidden}#fi .h{padding:16px 20px;background:var(--bg-card);border-bottom:1px solid var(--border)}#fi h2{font:600 19px var(--font-head);margin:0 0 2px}#fi .h .tag{margin-top:8px}
+#fi .b{padding:18px 20px;display:grid;gap:22px}#fi h3{font:600 14px var(--font-head);margin:0 0 9px}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 22px;margin:0}dt{font:11px var(--font-mono);letter-spacing:.8px;text-transform:uppercase;color:var(--text-dim)}dd{margin:2px 0 0;font-weight:500;overflow-wrap:anywhere}
+.scroll{overflow-x:auto;border:1px solid var(--border);border-radius:8px}#fi th{padding:8px 11px;font:500 11px var(--font-mono);letter-spacing:.8px;text-transform:uppercase;color:var(--text-mute)}#fi thead{position:static}#fi td{cursor:auto;user-select:text;-webkit-user-select:text}#fi td.w{white-space:normal;min-width:180px}#fi .n{text-align:end}#fi tr.act td,#fi td.df{background:var(--accent-wash)}#fi td.df{font-weight:600}#fi p{margin:8px 0 0}#fi p.o{color:var(--amber)}th input::placeholder{font-weight:400;color:var(--text-dim)}#fi tr:last-child td{border-bottom:0}
+#fi blockquote{margin:0;padding:13px 16px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;font:13px/1.6 var(--font-mono)}.ac{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}code{font:600 14px var(--font-mono);background:var(--purple-wash);color:var(--purple);padding:2px 8px;border-radius:5px;overflow-wrap:anywhere}
+.l2{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:18px;align-items:start}.l2 .card:first-child{padding:18px}.l2 label{display:block;font-weight:600;margin-bottom:6px}textarea{width:100%;height:260px;padding:10px 12px;font:14px var(--font-mono);tab-size:14;margin-bottom:10px}#rev{width:100%;margin-bottom:10px}
+.caja{max-width:400px;margin:9vh auto;padding:30px;border-top:2px solid var(--accent)}.caja h1{font:600 24px var(--font-head);margin:6px 0 4px}.caja label{display:block;font-weight:600;margin:14px 0 4px}.caja input{width:100%;min-height:44px;padding:0 12px;font-size:16px}.caja button{width:100%;margin-top:14px;min-height:44px}.caja .brand{margin-bottom:14px}
+.adm{display:grid;gap:18px;max-width:760px}.adm .card{padding:18px 20px}.adm h2{font:600 16px var(--font-head);margin:0 0 4px}.adm ul{list-style:none;padding:0;margin:10px 0 0}.adm li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border-soft);overflow-wrap:anywhere}.adm li:last-child{border:0}.adm li button{min-height:32px;font-size:13px}.adm p{margin:0 0 10px}.fl{display:flex;flex-wrap:wrap;gap:8px}.fl input{flex:1 1 220px;min-height:42px;padding:8px 12px}
+footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--border);text-align:center;color:var(--text-dim);font:11.5px/1.9 var(--font-mono)}footer b{color:var(--accent);font-weight:500}
+@media(max-width:900px){.l2{grid-template-columns:minmax(0,1fr)}textarea{height:150px}.brand .mod{display:none}}
+@media(max-width:760px){.wrap{padding:14px 14px 40px}.topbar{padding:10px 14px}.brand .nm,#clock,#quien{display:none}.q{grid-template-columns:1fr 1fr}#q{grid-column:1/-1}.pre{grid-auto-flow:row}.pre div{border-inline-end:0;border-bottom:1px solid var(--border)}.ds button{padding:0 10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<div id="scrLogin" class="w" hidden><form class="caja" id="loginForm"><h1>Buscador de Rentas</h1><p class="s">Entra con el mismo usuario del Informe SICUN.</p>
+<div id="scrLogin" class="wrap" hidden><form class="caja card" id="loginForm"><div class="brand"><svg class="mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8 L14 26 L28 4"/><path d="M4 8 L9 8" opacity=".45"/></svg><span class="nm">VALIDA CATASTRAL</span></div><h1>Buscador de Rentas</h1><p class="s">Entra con el mismo usuario del Informe SICUN.</p>
 <label for="loginUser">Usuario</label><input id="loginUser" autocomplete="username" autocapitalize="none" spellcheck="false">
 <label for="loginPass">Contraseña</label><input id="loginPass" type="password" autocomplete="current-password">
-<p class="o" id="loginError" role="alert"></p><button id="loginBtn">Ingresar</button><p class="s">Contiene datos personales. Úsalo solo para la revisión.</p></form></div>
-<div id="scrDenegado" class="w" hidden><div class="caja"><h1>Sin acceso</h1><p>Tu cuenta no tiene permiso para el buscador de Rentas. Envía este código al administrador para que te habilite:</p><p><code id="miuid"></code></p><button id="denSalir">Cambiar de cuenta</button></div></div>
+<p class="o" id="loginError" role="alert"></p><button class="pri" id="loginBtn">Ingresar</button><p class="s">Contiene datos personales. Úsalo solo para la revisión.</p></form></div>
+<div id="scrDenegado" class="wrap" hidden><div class="caja card"><div class="brand"><svg class="mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8 L14 26 L28 4"/><path d="M4 8 L9 8" opacity=".45"/></svg><span class="nm">VALIDA CATASTRAL</span></div><h1>Sin acceso</h1><p>Tu cuenta no tiene permiso para el buscador de Rentas. Envía este código al administrador para que te habilite:</p><p><code id="miuid"></code></p><button id="denSalir">Cambiar de cuenta</button></div></div>
 <div id="scrApp" hidden>
-<header class="w"><div class="t"><h1>Buscador de Rentas</h1><div class="quien"><span id="quien"></span><button id="salir">Salir</button></div></div>
-<div class="fila"><div class="ds" role="group" aria-label="Distrito"><button id="d-COMAS">Comas</button><button id="d-INDEPENDENCIA">Independencia y San Martín</button></div><div class="ds" role="group" aria-label="Colores"><button id="t-light">Claro</button><button id="t-dark">Oscuro</button></div></div>
-<nav role="tablist"><button role="tab" id="tb-buscar" aria-selected="true">Buscar</button><button role="tab" id="tb-lista" aria-selected="false">Pegar lista</button><button role="tab" id="tb-admin" aria-selected="false" hidden>Administrar</button></nav></header>
-<main class="w">
+<div class="topbar"><div class="brand"><svg class="mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8 L14 26 L28 4"/><path d="M4 8 L9 8" opacity=".45"/></svg><span class="nm">VALIDA CATASTRAL</span><span class="mod">// BUSCADOR DE RENTAS</span></div><div class="tr"><span id="clock"></span><span id="quien"></span><button class="pill" id="themeBtn" type="button" title="Cambiar tema"><span class="dot"></span><span id="themeName"></span></button><button class="pill" id="salir" type="button">Salir</button></div></div>
+<div class="wrap"><div class="fila"><div class="ds" role="tablist" aria-label="Vistas"><button role="tab" id="tb-buscar" aria-selected="true">Buscar</button><button role="tab" id="tb-lista" aria-selected="false">Pegar lista</button><button role="tab" id="tb-admin" aria-selected="false" hidden>Administrar</button></div>
+<div class="ds" role="group" aria-label="Distrito"><button id="d-COMAS">Comas</button><button id="d-INDEPENDENCIA">Independencia y San Martín</button></div></div>
+<main>
 <section id="v-buscar">
-<form class="q" id="fbus"><input id="q" aria-label="Qué buscar" placeholder="Código, nombre, DNI o dirección" autocomplete="off" spellcheck="false">
+<div class="card busca"><h1>Buscar en Rentas</h1><form class="q" id="fbus"><input id="q" aria-label="Qué buscar" placeholder="Código, nombre, DNI o dirección" autocomplete="off" spellcheck="false">
 <input class="ml" id="fmz" aria-label="Manzana" placeholder="Mz" autocomplete="off"><input class="ml" id="flt" aria-label="Lote" placeholder="Lote" autocomplete="off">
 <select id="modo" aria-label="Buscar como"><option value="todo">En todo</option><option value="p">Predio</option><option value="c">Contribuyente</option><option value="n">Nombre o DNI</option><option value="d">Dirección</option></select>
-<button>Buscar</button><button type="button" id="limpia">Limpiar</button></form>
-<div id="carga" aria-live="polite"></div>
-<div class="ex" id="bas" role="group" aria-label="Bases que se muestran"></div>
-<div class="pre" id="pre"></div><div id="msg" aria-live="polite"></div><div id="dos" class="ex" hidden></div>
-<div id="g1"></div><article id="fi" hidden aria-live="polite"></article></section>
-<section id="v-lista" hidden><div class="l2"><div><label for="lst">Predio y contribuyente</label><textarea id="lst" spellcheck="false" aria-describedby="lh"></textarea>
-<button id="rev" type="button">Revisar lista</button><div class="s" id="lh" aria-live="polite">Copia las dos columnas de tu Excel y pégalas aquí, hasta 1000 filas. El contribuyente es opcional.</div></div>
-<div><div id="g2"></div><div id="g3"></div></div></div></section>
+<button class="pri">Buscar</button><button type="button" id="limpia">Limpiar</button></form>
+<div id="carga" aria-live="polite"></div><div class="ex" id="bas" role="group" aria-label="Bases que se muestran"></div></div>
+<p class="lab">En qué bases está</p>
+<div class="pre card" id="pre"></div><div id="msg" aria-live="polite"></div>
+<p class="lab">Resultados</p><div id="dos" class="ex" hidden></div>
+<div id="g1" class="card hoja"></div><article id="fi" class="card" hidden aria-live="polite"></article></section>
+<section id="v-lista" hidden><div class="l2"><div class="card"><label for="lst">Predio y contribuyente</label><textarea id="lst" spellcheck="false" aria-describedby="lh"></textarea>
+<button id="rev" class="pri" type="button">Revisar lista</button><div class="s" id="lh" aria-live="polite">Copia las dos columnas de tu Excel y pégalas aquí, hasta 1000 filas. El contribuyente es opcional.</div></div>
+<div><div id="g2" class="card hoja"></div><div id="g3" class="card hoja"></div></div></div></section>
 <section id="v-admin" hidden><div class="adm">
-<div><h2>Cargar bases</h2><p class="s">Elige el archivo .vcr de cada distrito. Si se corta, elige el mismo archivo y sigue donde quedó.</p><div class="fl"><input type="file" id="arch" accept=".vcr" aria-label="Archivo de bases"><button id="sube" type="button">Subir</button></div><p id="esub" aria-live="polite"></p></div>
-<div><h2>Quién puede entrar</h2><p id="eacc" class="s" aria-live="polite"></p><ul id="acc"></ul>
-<h2>Cuentas que ya existen</h2><p class="s">Dales acceso con un clic.</p><ul id="cta"></ul>
-<h2>Agregar otra cuenta</h2><p class="s">El técnico entra con su usuario y te envía el código que le sale en "Sin acceso".</p><form class="fl" id="facc"><input id="nacc" aria-label="Nombre" placeholder="Nombre"><input id="uacc" aria-label="Código de cuenta" autocapitalize="none" spellcheck="false" placeholder="Código de cuenta"><button>Dar acceso</button></form></div>
+<div class="card"><h2>Cargar bases</h2><p class="s">Elige el archivo .vcr de cada distrito. Si se corta, elige el mismo archivo y sigue donde quedó.</p><div class="fl"><input type="file" id="arch" accept=".vcr" aria-label="Archivo de bases"><button id="sube" class="pri" type="button">Subir</button></div><p id="esub" aria-live="polite"></p></div>
+<div class="card"><h2>Quién puede entrar</h2><p id="eacc" class="s" aria-live="polite"></p><ul id="acc"></ul></div>
+<div class="card"><h2>Cuentas que ya existen</h2><p class="s">Dales acceso con un clic.</p><ul id="cta"></ul></div>
+<div class="card"><h2>Agregar otra cuenta</h2><p class="s">El técnico entra con su usuario y te envía el código que le sale en "Sin acceso".</p><form class="fl" id="facc"><input id="nacc" aria-label="Nombre" placeholder="Nombre"><input id="uacc" aria-label="Código de cuenta" autocapitalize="none" spellcheck="false" placeholder="Código de cuenta"><button>Dar acceso</button></form></div>
 </div></section>
-</main></div>
+</main><footer>Contiene datos personales: úsalo solo para la revisión.<br><b>ValidaCatastral ©diegocampos</b> · Uso interno. Prohibida su reproducción o distribución no autorizada.</footer></div></div>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import{getFirestore,doc,collection,getDoc,getDocs,setDoc,deleteDoc,serverTimestamp,Bytes}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
@@ -124,7 +159,8 @@ const red=x=>Math.round(x*100)/100,suma=l=>red(l.reduce((a,x)=>a+(Number(x[8])||
 const nivs=l=>new Set(l.map(x=>x[0].replace(/^0+(?=.)/,''))).size;
 async function predio(n){
  const i=cual(META[st.dist].lp,n);if(i<0)return[];
- const L=(await trozo('p'+i))[n]||[],all=L.map(([b,c,pc,mz,lt,hab,dir,uso,cp,at,atc,ac,acc,nom,dni,k])=>({b,base:B[b][0],tipo:B[b][2],p:n,c,pc,mz,lt,hab,dir,uso,cp,at,atc,ac,acc,nom,dni,k,pis:nivs(k),sum:suma(k)}));
+ const L=(await trozo('p'+i))[n]||[],all=L.map(([b,c,pc,mz,lt,hab,dir,uso,cp,at,atc,ac,acc,nom,dni,k,anx,la])=>({b,base:B[b][0],tipo:B[b][2],p:n,c,pc,mz,lt,hab,dir,uso,cp,at,atc,ac,acc,nom,dni,k,anx:anx||'',la:la||'',pis:nivs(k),sum:suma(k)})),veces={};
+ all.forEach(r=>{const x=r.b+'|'+r.p+'|'+r.c,i=veces[x]=(veces[x]||0)+1;r.id=i>1?x+'|'+i:x});
  all.forEach(r=>Object.defineProperty(r,'all',{value:all,enumerable:false}));return all}
 async function contrib(c){const i=cual(META[st.dist].lc,c);return i<0?null:(await trozo('c'+i))[c]||null}
 const abre=l=>{let a=0;return l.map(x=>a+=x)};
@@ -155,7 +191,7 @@ Object.assign(st.bas,leer('rentas-bas',{}));st.pin=leer('rentas-pinta',{});
 /* resaltado: por tabla, fila y columna; queda guardado en este navegador */
 const COL=[[1,'Amarillo','FFF2A8'],[2,'Verde','C9ECC9'],[3,'Celeste','C5E2F7'],[4,'Rosado','F9C9D4']];
 const guardaPin=()=>guardar('rentas-pinta',st.pin);
-const rid=r=>r.b!==undefined?r.b+'|'+r.p+'|'+r.c:r.p+'|'+r.c;
+const rid=r=>r.id||r.p+"|"+r.c;
 /* tabla tipo hoja: orden, filtros, seleccion, copiar, descargar */
 function grid(host,cols,file,onSearch,onPick){
  const pin=()=>st.pin[file]||(st.pin[file]={}),hs=[];let solo=false,fila=false;
@@ -196,18 +232,18 @@ const baja=(n,b)=>{const a=document.createElement('a');a.href=URL.createObjectUR
 let xp;const xlsx=()=>xp||=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js';s.integrity='sha384-OUW9euuUyxyHcAhTqbhI+Iyb8LMssXt/cpz0yXhs9UWG2/R/uaWdakx/4cfww7Vb';s.crossOrigin='anonymous';s.onload=()=>ok(window.XLSX);s.onerror=()=>{xp=null;no()};document.head.append(s)});
 
 const go=(q,m,mz,lt)=>{st.q=String(q);st.modo=m||'todo';st.mz=mz||'';st.lt=lt||'';st.ver='';st.lim=60;show('buscar');sync();buscar();scrollTo(0,0)};
-const llave=r=>r.b+'|'+r.p+'|'+r.c,sm=r=>r.b===4;
+const llave=r=>r.id,sm=r=>r.b===4;
 const corta=b=>B[b][0].replace(/^Comas /,'');
 // Texto de sustento: base y fecha, códigos, ubicación y construcción. Sin nombre ni documento (SUSTENTO CRUCE sale en una página pública).
 function sustento(r){
  let t=`Rentas ${r.base}${r.tipo==='Anterior'?' (base anterior)':''}: predio ${sm(r)?smP(r.p):r.p}, contribuyente ${sm(r)?smC(r.c):r.c}${r.pc===''?'':` (${r.pc} %)`}`;
- const u=[r.mz&&'Mz '+r.mz,r.lt&&'Lt '+r.lt].filter(Boolean).join(' ');if(u)t+=', '+u;
+ const u=[r.mz&&'Mz '+r.mz,r.lt&&'Lt '+r.lt].filter(Boolean).join(' ');if(u)t+=', '+u;if(r.anx)t+=', anexo '+r.anx;
  t+=r.k.length?`, ${plural(r.pis,'nivel','niveles')}, ${m2(r.ac)}.`:', sin construcciones.';
  if(st.dist==='COMAS'){if(!r.all.some(x=>x.b===0))t+=' No figura en la vigente (15-06-2026).';
   const ig=[],di=[];for(const b of ids())if(b!==r.b){const l=r.all.filter(x=>x.b===b);if(l.length)l.some(x=>x.c===r.c)?ig.push(corta(b)):di.push(`${corta(b)} (contribuyente ${l.map(x=>x.c).join(', ')})`)}
   if(ig.length)t+=' Mismo contribuyente en '+ig.join(' y ')+'.';if(di.length)t+=' Otro contribuyente en '+di.join(' y ')+'.'}
  return t}
-const campos=[['Base',r=>r.base],['Contribuyente',r=>r.c],['Titular',r=>r.nom],['DNI / RUC',r=>r.dni],['Condominio',r=>r.pc===''?'':r.pc+' %'],['Manzana',r=>r.mz],['Lote',r=>r.lt],['Habilitación',r=>r.hab],['Dirección',r=>r.dir],['Uso',r=>r.uso],['Área de terreno',r=>m2(r.at)],['Niveles',r=>r.pis],['Área construida',r=>m2(r.ac)],['Nivel por nivel',r=>r.k.map(x=>`${x[0]}: ${x[8]} m² (${x[1]})`).join('; ')]];
+const campos=[['Base',r=>r.base],['Contribuyente',r=>r.c],['Titular',r=>r.nom],['DNI / RUC',r=>r.dni],['Condominio',r=>r.pc===''?'':r.pc+' %'],['Manzana',r=>r.mz],['Lote',r=>r.lt],['Habilitación',r=>r.hab],['Dirección',r=>r.dir],['Anexo',r=>r.anx],['Uso',r=>r.uso],['Área de terreno',r=>m2(r.at)],['Niveles',r=>r.pis],['Área construida',r=>m2(r.ac)],['Nivel por nivel',r=>r.k.map(x=>`${x[0]}: ${x[8]} m² (${x[1]})`).join('; ')]];
 let fk='';
 function ficha(r){
  const f=$('fi');f.hidden=!r;if(!r){fk='';return}const fij=st.cmp&&llave(st.cmp)!==llave(r)?st.cmp:null,key=llave(r)+'/'+(st.cmp?llave(st.cmp):'');if(key===fk)return;fk=key;
@@ -217,15 +253,15 @@ function ficha(r){
  const noc=l.length&&Math.abs((Number(r.ac)||0)-r.sum)>.02;
  f.innerHTML=`<div class="h"><h2>Predio ${r.p}</h2><span>${E(r.dir)}</span><br><span class="tag">${E(r.base)} · ${E(r.tipo)}</span></div><div class="b">
  ${fij?`<div><h3>Comparación con el predio fijado</h3><div class="scroll"><table>${cab(['Dato','Fijado: '+fij.p,'Este: '+r.p])}${campos.map(([t,g])=>{const a=g(fij),b=g(r);return`<tr><td>${t}</td><td class="w ${a!==b?'df':''}">${E(a===''?'Sin dato':a)}</td><td class="w ${a!==b?'df':''}">${E(b===''?'Sin dato':b)}</td></tr>`}).join('')}</table></div><p class="s">Resaltado, lo que es distinto.</p></div>`:''}
- <dl>${d('Titular',r.nom)}${d('Contribuyente',r.c)}${d('DNI / RUC',r.dni)}${d('Domicilio fiscal','Cargando…','dom')}${d('Condominio',r.pc===''?'':r.pc+' %')}${d('Condición de propiedad',r.cp)}${d('Manzana y lote',[r.mz,r.lt].filter(Boolean).join(' - '))}${d('Habilitación',r.hab)}${d('Uso',r.uso)}${d('Área de terreno',m2(r.at)+(Number(r.atc)?' + '+m2(r.atc)+' común':''))}${d('Área construida',m2(r.ac)+(Number(r.acc)?' + '+m2(r.acc)+' común':''))}</dl>
+ <dl>${d('Titular',r.nom)}${d('Contribuyente',r.c)}${d('DNI / RUC',r.dni)}${d('Domicilio fiscal','Cargando…','dom')}${d('Condominio',r.pc===''?'':r.pc+' %')}${d('Condición de propiedad',r.cp)}${d('Manzana y lote',[r.mz,r.lt].filter(Boolean).join(' - '))}${r.hab?d('Habilitación',r.hab):''}${r.anx?d('Anexo / subanexo',r.anx):''}${d('Uso',r.uso)}${d('Área de terreno',m2(r.at)+(Number(r.atc)?' + '+m2(r.atc)+' común':''))}${d('Área construida',m2(r.ac)+(Number(r.acc)?' + '+m2(r.acc)+' común':''))}</dl>
  ${sm(r)?`<div><h3>Cómo debe ir en SICUN</h3><dl><div><dt>Código de contribuyente</dt><dd><code>${smC(r.c)}</code></dd></div><div><dt>Código predial</dt><dd><code>${smP(r.p)}</code></dd></div></dl></div>`:''}
  <div><h3>Construcciones: ${l.length?plural(r.pis,'nivel','niveles')+', '+m2(r.ac)+' según Rentas':'no tiene registradas'}</h3>${l.length?`<div class="scroll"><table>${cab(['Nivel','Año','Material','Estado','Clasificación','Muros','Techos','Puertas','Área m²','Común m²'])}${l.map(x=>`<tr>${x.map((v,i)=>`<td class="${i===1||i>7?'n':''}">${E(v)}</td>`).join('')}</tr>`).join('')}</table></div>`:''}${noc?`<p class="o">En esta base, Predios dice ${m2(r.ac)} y la suma de Construcciones da ${m2(r.sum)}. Se muestran los dos como están en Rentas.</p>`:''}</div>
- ${r.all.length>1?`<div><h3>El mismo predio en cada base</h3><div class="scroll"><table>${cab(['Base','Tipo','Contribuyente','Titular','Niveles','Área m²'])}${r.all.map(x=>`<tr class="${x===r||llave(x)===llave(r)?'act':''}"><td>${E(x.base)}</td><td>${E(x.tipo)}</td><td>${x.c}</td><td>${E(x.nom)}</td><td class="n">${x.pis}</td><td class="n">${E(x.ac)}</td></tr>`).join('')}</table></div>${dif.map(t=>`<p class="o">${E(t)}</p>`).join('')}</div>`:''}
+ ${r.all.length>1?`<div><h3>El mismo predio en cada base</h3><div class="scroll"><table>${cab(['Base','Tipo','Contribuyente','Titular','Niveles','Área m²'])}${r.all.map(x=>`<tr class="${llave(x)===llave(r)?'act':''}"><td>${E(x.base)}${x.anx?' · anexo '+E(x.anx):''}</td><td>${E(x.tipo)}</td><td>${x.c}</td><td>${E(x.nom)}</td><td class="n">${x.pis}</td><td class="n">${E(x.ac)}</td></tr>`).join('')}</table></div>${dif.map(t=>`<p class="o">${E(t)}</p>`).join('')}</div>`:''}
  <div><h3>Sustento para pegar</h3><blockquote id="sus">${E(sustento(r))}</blockquote><div class="ac"><button id="csus">Copiar sustento</button><button id="fija">${st.cmp?(fij?'Quitar comparación':'Predio fijado: elige otra fila o quítalo'):'Fijar para comparar'}</button></div></div></div>`;
  contrib(r.c).then(c=>{if(fk!==key)return;const i=c&&c.i.find(x=>x[0]===r.b);$('dom').textContent=i&&i[3]||'Sin dato'}).catch(()=>{if(fk===key)$('dom').textContent='No se pudo consultar'});
  $('csus').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(sustento(r));b.textContent='Copiado'}catch{getSelection().selectAllChildren($('sus'));b.textContent='Usa Ctrl + C'}setTimeout(()=>{b.textContent='Copiar sustento'},2000)};
  $('fija').onclick=()=>{st.cmp=st.cmp?null:r;ficha(r)}}
-const g1=grid($('g1'),[{t:'Base',k:'base',w:26},{t:'Tipo',k:'tipo',w:10},{t:'Coincide por',k:'por',w:18},{t:'Predio',k:'p',find:'p'},{t:'Contribuyente',k:'c',find:'c'},{t:'Titular',k:'nom',w:36},{t:'DNI / RUC',k:'dni'},{t:'%',k:'pc',w:6},{t:'Mz',k:'mz',w:6},{t:'Lote',k:'lt',w:6},{t:'Dirección',k:'dir',w:60},{t:'Uso',k:'uso',w:22},{t:'Niveles',k:'pis',w:8},{t:'Área const. m²',k:'ac'}],'rentas-busqueda',go,ficha);
+const g1=grid($('g1'),[{t:'Base',k:'base',w:26},{t:'Tipo',k:'tipo',w:10},{t:'Coincide por',k:'por',w:18},{t:'Predio',k:'p',find:'p'},{t:'Contribuyente',k:'c',find:'c'},{t:'Titular',k:'nom',w:36},{t:'DNI / RUC',k:'dni'},{t:'%',k:'pc',w:6},{t:'Mz',k:'mz',w:6},{t:'Lote',k:'lt',w:6},{t:'Dirección',k:'dir',w:60},{t:'Uso',k:'uso',w:22},{t:'Anexo',k:'anx',w:11},{t:'Niveles',k:'pis',w:8},{t:'Área const. m²',k:'ac'}],'rentas-busqueda',go,ficha);
 
 // ====== Buscar ======
 const VB={COMAS:[['','Todas',[0,1,2]],['v','Solo vigente',[0]],['a','Solo anteriores',[1,2]]],INDEPENDENCIA:[['','Las dos',[3,4]],['i','Solo Independencia',[3]],['s','Solo San Martín',[4]]]};
@@ -254,7 +290,7 @@ async function consulta(){
  L.sort((a,b)=>(b===n)-(a===n)||a-b);D.total=L.length;
  const hay=(t,ks)=>{const w=pal(t);return ks.length>0&&ks.every(k=>w.some(x=>k.length>1?x.startsWith(k):x===k))},esDni=r=>{const x=nz(r.dni).replace(/[^A-Z0-9]/g,'').replace(/^0+/,'');return x!==''&&x===nz(q).replace(/[^A-Z0-9]/g,'').replace(/^0+/,'')};
  const por=r=>{const a=[];if(q){if(n!==null){if(v('p')&&r.p===n)a.push('Predio');if(v('c')&&r.c===n)a.push('Contribuyente');if(v('n')&&o===null&&esDni(r))a.push('Documento');if(m==='d'&&hay(r.dir+' '+r.hab,tk))a.push('Dirección')}else{if(v('n')&&hay(r.nom,tk))a.push('Nombre');if(v('n')&&esDni(r))a.push('Documento');if(v('d')&&hay(r.dir+' '+r.hab,tk))a.push('Dirección')}if(!a.length)return''}
-  if(mz||lt){if((mz&&lote(r.mz)!==mz)||(lt&&lote(r.lt)!==lt))return'';a.push('Manzana y lote')}return a.join(', ')};
+  if(mz||lt){if((mz&&lote(r.mz)!==mz)||(lt&&lote(r.lt)!==lt&&lote(r.la)!==lt))return'';a.push('Manzana y lote')}return a.join(', ')};
  for(const all of await porTandas(L.slice(0,st.lim),predio))for(const r of all){const x=por(r);if(x&&(o===null||r.b===o)){r.por=x;D.rows.push(r)}}
  D.rows.sort((a,b)=>(b.p===n)-(a.p===n)||a.p-b.p||a.b-b.b);
  if(n!==null){D.P=(await predio(n)).filter(r=>o===null||r.b===o);D.Pt=await predio(n)}
@@ -313,8 +349,12 @@ async function lista(){
 // ====== Controles ======
 $('bas').onclick=e=>{const k=e.target.dataset.k;if(k!==undefined){st.bas[st.dist]=k;guardar('rentas-bas',st.bas);if(ult)pinta(ult);else buscar()}};
 $('dos').onclick=e=>{const v=e.target.dataset.v;if(v!==undefined){st.ver=v;pinta(ult)}};
-const oscuro=matchMedia('(prefers-color-scheme:dark)'),tema=t=>{if(t){document.documentElement.dataset.t=t;guardar('rentas-tema',t)}const o=(document.documentElement.dataset.t||(oscuro.matches?'dark':'light'))==='dark';$('t-light').setAttribute('aria-pressed',!o);$('t-dark').setAttribute('aria-pressed',o)};
-$('t-light').onclick=()=>tema('light');$('t-dark').onclick=()=>tema('dark');oscuro.addEventListener('change',()=>tema());tema(leer('rentas-tema',''));
+// Temas de la suite VALIDA CATASTRAL (val-plantilla). Claro por defecto; se recuerda en este navegador.
+const TEMAS=[['vclight','Claro'],['vcwarm','Cálido'],['vcdark','Oscuro VC'],['neon','Neon']],raiz=document.documentElement;
+const tema=t=>{raiz.dataset.vctheme=t;$('themeName').textContent=TEMAS.find(x=>x[0]===t)[1]};
+tema(TEMAS.some(x=>x[0]===raiz.dataset.vctheme)?raiz.dataset.vctheme:'vclight');
+$('themeBtn').onclick=()=>{const i=TEMAS.findIndex(x=>x[0]===raiz.dataset.vctheme),t=TEMAS[(i+1)%TEMAS.length][0];tema(t);guardar('rentas-vctema',t)};
+const hora=()=>{$('clock').textContent=new Date().toLocaleTimeString('es-PE',{hour12:false})};hora();setInterval(hora,1000);
 for(const d of['COMAS','INDEPENDENCIA'])$('d-'+d).onclick=()=>{if(d===st.dist)return;st.dist=d;st.q=st.mz=st.lt=st.ver='';st.cmp=null;st.lim=60;ult=null;sync();buscar()};
 function show(v){st.v=v;for(const k of['buscar','lista','admin']){$('v-'+k).hidden=k!==v;$('tb-'+k).setAttribute('aria-selected',k===v)}}
 function sync(){$('q').value=st.q;$('fmz').value=st.mz;$('flt').value=st.lt;$('modo').value=st.modo;for(const d of['COMAS','INDEPENDENCIA'])$('d-'+d).setAttribute('aria-pressed',d===st.dist);$('g2').hidden=st.dist!=='COMAS';$('g3').hidden=st.dist==='COMAS'}
