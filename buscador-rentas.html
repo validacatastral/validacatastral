@@ -101,11 +101,15 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--border);text-
 @media(max-width:900px){.l2{grid-template-columns:minmax(0,1fr)}textarea{height:150px}.brand .mod{display:none}}
 @media(max-width:760px){.wrap{padding:14px 14px 40px}.topbar{padding:10px 14px}.brand .nm,#clock,#quien{display:none}.q{grid-template-columns:1fr 1fr}#q{grid-column:1/-1}.pre{grid-auto-flow:row}.pre div{border-inline-end:0;border-bottom:1px solid var(--border)}.ds button{padding:0 10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.caja .enl{background:none;border:0;box-shadow:none;padding:6px 0;margin-top:6px;color:inherit;opacity:.75;font-size:12px;text-decoration:underline;cursor:pointer;width:auto}
+.caja .enl:hover{opacity:1}
+
 </style></head><body>
-<div id="scrLogin" class="wrap" hidden><form class="caja card" id="loginForm"><div class="brand"><svg class="mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8 L14 26 L28 4"/><path d="M4 8 L9 8" opacity=".45"/></svg><span class="nm">VALIDA CATASTRAL</span></div><h1>Buscador de Rentas</h1><p class="s">Entra con el mismo usuario del Informe SICUN.</p>
-<label for="loginUser">Usuario</label><input id="loginUser" autocomplete="username" autocapitalize="none" spellcheck="false">
+<div id="scrLogin" class="wrap" hidden><form class="caja card" id="loginForm"><div class="brand"><svg class="mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8 L14 26 L28 4"/><path d="M4 8 L9 8" opacity=".45"/></svg><span class="nm">VALIDA CATASTRAL</span></div><h1>Buscador de Rentas</h1><p class="s" id="loginSub"></p>
+<div id="filaUser"><label for="loginUser">Usuario</label><input id="loginUser" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
 <label for="loginPass">Contraseña</label><input id="loginPass" type="password" autocomplete="current-password">
-<p class="o" id="loginError" role="alert"></p><button class="pri" id="loginBtn">Ingresar</button><p class="s">Contiene datos personales. Úsalo solo para la revisión.</p></form></div>
+<p class="o" id="loginError" role="alert"></p><button class="pri" id="loginBtn">Ingresar</button><p class="s">Contiene datos personales. Úsalo solo para la revisión.</p><button type="button" class="enl" id="loginModo"></button></form></div>
 <div id="scrDenegado" class="wrap" hidden><div class="caja card"><div class="brand"><svg class="mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8 L14 26 L28 4"/><path d="M4 8 L9 8" opacity=".45"/></svg><span class="nm">VALIDA CATASTRAL</span></div><h1>Sin acceso</h1><p>Tu cuenta no tiene permiso para el buscador de Rentas. Envía este código al administrador para que te habilite:</p><p><code id="miuid"></code></p><button id="denSalir">Cambiar de cuenta</button></div></div>
 <div id="scrApp" hidden>
 <div class="topbar"><div class="brand"><svg class="mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8 L14 26 L28 4"/><path d="M4 8 L9 8" opacity=".45"/></svg><span class="nm">VALIDA CATASTRAL</span><span class="mod">// BUSCADOR DE RENTAS</span></div><div class="tr"><span id="clock"></span><span id="quien"></span><button class="pill" id="themeBtn" type="button" title="Cambiar tema"><span class="dot"></span><span id="themeName"></span></button><button class="pill" id="salir" type="button">Salir</button></div></div>
@@ -142,7 +146,7 @@ const fCfg={apiKey:"AIzaSyBrTT-bK_UTZLSg6BVMiVviIQmAYFbGo9Q",authDomain:"datafor
 const app=initializeApp(fCfg,'sicun');
 const RECAPTCHA_SITE_KEY="6LfXWiotAAAAAJkUjVREaZ0OGJ007YSqm3R74ImI";
 try{initializeAppCheck(app,{provider:new ReCaptchaV3Provider(RECAPTCHA_SITE_KEY),isTokenAutoRefreshEnabled:true})}catch(e){console.warn('appcheck',e)}
-const db=getFirestore(app),auth=getAuth(app),MAIL='@validacatastral.com';
+const db=getFirestore(app),auth=getAuth(app),MAIL='@validacatastral.com',EQUIPO='equipo.validacatastral@gmail.com';
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 // ====== Datos ======
 // Las bases viven en Firestore (rentasDatos/{DISTRITO}/v{version}/{trozo}), comprimidas. Este archivo NO contiene datos.
@@ -404,15 +408,20 @@ $('sube').onclick=async()=>{
 
 // ====== Sesión ======
 const pantalla=i=>{for(const k of['scrLogin','scrDenegado','scrApp'])$(k).hidden=k!==i};
-$('loginForm').onsubmit=async e=>{e.preventDefault();const u=$('loginUser').value.trim(),p=$('loginPass').value,er=$('loginError');er.textContent='';if(!u||!p){er.textContent='Completa usuario y contraseña.';return}
- $('loginBtn').disabled=true;try{await signInWithEmailAndPassword(auth,EMAIL(u),p);$('loginPass').value=''}catch(x){const c=x&&x.code||'';er.textContent=c==='auth/network-request-failed'?'Sin conexión. Revisa tu internet e intenta de nuevo.':c==='auth/too-many-requests'?'Demasiados intentos. Espera unos minutos.':'Usuario o contraseña incorrectos.'}$('loginBtn').disabled=false};
+// El equipo entra solo con la clave: la cuenta va fija. El correo no es secreto; lo que protege es la clave y el permiso en rentasAcceso.
+let modoEq=true;
+function modoLogin(eq){modoEq=eq;const u=$('loginUser');u.value=eq?EQUIPO:'';u.readOnly=eq;u.tabIndex=eq?-1:0;$('filaUser').className=eq?'oculto':'';eq?$('filaUser').setAttribute('aria-hidden','true'):$('filaUser').removeAttribute('aria-hidden');
+ $('loginSub').textContent=eq?'Escribe la clave del equipo.':'Entra con tu usuario del panel.';$('loginModo').textContent=eq?'Entrar como administrador':'Entrar con la clave del equipo';$('loginPass').value='';$('loginError').textContent=''}
+modoLogin(true);$('loginModo').onclick=()=>{modoLogin(!modoEq);$(modoEq?'loginPass':'loginUser').focus()};
+$('loginForm').onsubmit=async e=>{e.preventDefault();const u=modoEq?EQUIPO:$('loginUser').value.trim(),p=$('loginPass').value,er=$('loginError');er.textContent='';if(!u||!p){er.textContent=modoEq?'Escribe la clave.':'Completa usuario y contraseña.';return}
+ $('loginBtn').disabled=true;try{await signInWithEmailAndPassword(auth,EMAIL(u),p);$('loginPass').value=''}catch(x){const c=x&&x.code||'';er.textContent=c==='auth/network-request-failed'?'Sin conexión. Revisa tu internet e intenta de nuevo.':c==='auth/too-many-requests'?'Demasiados intentos. Espera unos minutos.':modoEq?'Clave incorrecta.':'Usuario o contraseña incorrectos.'}$('loginBtn').disabled=false};
 let dentro=false;const salir=()=>signOut(auth).catch(()=>{});$('salir').onclick=$('denSalir').onclick=salir;
 onAuthStateChanged(auth,async u=>{
- if(!u||u.isAnonymous){if(dentro){location.reload();return}pantalla('scrLogin');$('loginUser').focus();return} // al salir se recarga: no queda ningún dato en la página
+ if(!u||u.isAnonymous){if(dentro){location.reload();return}pantalla('scrLogin');$('loginPass').focus();return} // al salir se recarga: no queda ningún dato en la página
  dentro=true;
  try{const s=await getDoc(doc(db,'usuarios',u.uid));soyAdmin=s.exists()&&s.data().role==='admin'}catch{soyAdmin=false}
  try{for(const d of['COMAS','INDEPENDENCIA']){const s=await getDoc(doc(db,'rentasDatos',d));META[d]=s.exists()?JSON.parse(s.data().meta):null}}
  catch(e){if(e&&e.code==='permission-denied'&&!soyAdmin){$('miuid').textContent=u.uid;pantalla('scrDenegado');return}if(!soyAdmin){pantalla('scrLogin');$('loginError').textContent=falla(e);return}}
- $('quien').textContent=(u.email||'').replace(MAIL,'');$('tb-admin').hidden=!soyAdmin;pantalla('scrApp');sync();show(soyAdmin&&!META.COMAS?'admin':'buscar');buscar();if(soyAdmin)accesos().catch(x=>{$('eacc').textContent=falla(x)})});
+ $('quien').textContent=u.email===EQUIPO?'Equipo':(u.email||'').replace(MAIL,'');$('tb-admin').hidden=!soyAdmin;pantalla('scrApp');sync();show(soyAdmin&&!META.COMAS?'admin':'buscar');buscar();if(soyAdmin)accesos().catch(x=>{$('eacc').textContent=falla(x)})});
 
 </script></body></html>
